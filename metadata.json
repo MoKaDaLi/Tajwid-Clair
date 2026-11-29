@@ -2,5 +2,7 @@
   "name": "Tajwid Clair",
   "description": "Application interactive dédiée à l'apprentissage et la révision des règles de Tajwid : Noon Sakinah, Tanween et Meem Sakinah.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

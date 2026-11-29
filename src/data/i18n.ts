@@ -40,20 +40,45 @@ export interface UIStrings {
     ghunnaRanksTitle: string;
     ghunnaRanksIntro: string;
     readyForQuizTitle: string;
-    readyForQuizSub: string;
+    readyForQuizSubModule: (count: number) => string;
     goToQuizBtn: string;
     lettersLabel: string;
     notePrefix: string;
+    mockExamKicker: string;
+    mockExamTitle: string;
+    mockExamSub: string;
+    mockExamBtn: string;
   };
   quiz: {
     kickerBank: (count: number) => string;
     kickerOffline: string;
     title: string;
     intro: string;
-    modeAll: (count: number) => string;
-    modeNoon: (count: number) => string;
-    modeMeem: (count: number) => string;
-    modeErrors: (count: number) => string;
+    scopeMockExam: string;
+    scopeErrors: (count: number) => string;
+    setupKicker: string;
+    setupChooseLength: string;
+    setupModule1Sub: string;
+    setupModuleOtherSub: (count: number) => string;
+    setupMockExamTitle: string;
+    setupMockExamDesc: string;
+    startMockExamBtn: string;
+    presetQuick10Title: string;
+    presetQuick10Sub: string;
+    presetExam25Title: string;
+    presetExam25Sub: string;
+    presetFull100Title: string;
+    presetFull100Sub: string;
+    presetMeem50Title: string;
+    presetMeem50Sub: string;
+    presetNoon50Title: string;
+    presetNoon50Sub: string;
+    presetFull60Title: string;
+    presetFull60Sub: string;
+    resumeBannerTitle: string;
+    resumeBannerProgress: (answered: number, total: number) => string;
+    resumeBtn: string;
+    changeSessionBtn: string;
     questionLabel: string;
     sessionLabel: string;
     savedTotalLabel: string;
@@ -66,36 +91,30 @@ export interface UIStrings {
     resetProgress: string;
     emptyErrorsTitle: string;
     emptyErrorsBody: string;
-    startFullSeries: string;
+    startMockExamFallback: string;
     sessionCompleteKicker: string;
     sessionResult: (score: number, total: number) => string;
     reviewMyErrorsBtn: (count: number) => string;
     newSeriesBtn: string;
+    chapterBreakdownTitle: string;
+    chapterBreakdownSub: string;
     pointsToReview: (count: number) => string;
     clearErrorsTracking: string;
     perfectSessionMsg: string;
     seeInExplorer: string;
     exploreChar: (char: string) => string;
     observePrompt: string;
-    stepALegend: string;
-    stepBLegend: string;
     noonGroupLabel: string;
     meemGroupLabel: string;
-    ghunnaYesOption: string;
-    ghunnaNoOption: string;
     selectBothHint: string;
     readyToVerifyHint: string;
     validateBtn: string;
     verdictExact: string;
     verdictPartial: string;
     verdictWrong: string;
-    feedbackRulePrefix: string;
-    feedbackGhunnaPrefix: string;
-    feedbackLetterPrefix: string;
-    yes: string;
-    no: string;
-    ghunna2Beats: string;
-    noProlongedGhunna: string;
+    feedbackStepAPrefix: string;
+    feedbackStepBPrefix: string;
+    feedbackChapterPrefix: string;
     notePrefix: string;
     seeSummaryBtn: string;
     nextQuestionBtn: string;
@@ -131,7 +150,9 @@ export interface UIStrings {
     openMemoBtn: string;
     quizBtn: (count: number) => string;
     explorerBtn: string;
-    memoReadyNote: string;
+    mockExamTitle: string;
+    mockExamDesc: string;
+    mockExamBtn: string;
   };
   pwa: {
     installApp: string;
@@ -197,23 +218,53 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       ghunnaRanksIntro:
         'Selon les savants du Tajwid (notamment Ibn Al-Jazari), la nasalisation (Ghunna) se classe en quatre degrés précis, du plus complet au plus discret.',
       readyForQuizTitle:
-        'Prêt à tester vos réflexes sur des extraits coraniques ?',
-      readyForQuizSub:
-        '25 questions vocalisées incluant l’exception Al-Izhar Mutlaq et les lettres de vigilance و et ف.',
-      goToQuizBtn: 'Passer à l’entraînement',
+        'Prêt à tester vos réflexes sur ce chapitre ?',
+      readyForQuizSubModule: (count) =>
+        `${count} extraits coraniques authentiques et vocalisés avec correction pédagogique détaillée.`,
+      goToQuizBtn: 'Lancer le quiz de ce chapitre',
       lettersLabel: 'Lettres concernées',
       notePrefix: 'Remarque :',
+      mockExamKicker: 'Évaluation transversale · 4 chapitres · 280 questions en banque',
+      mockExamTitle: 'Examen Blanc Général (30 questions)',
+      mockExamSub:
+        'Tirage aléatoire équilibré parmi les 4 modules (Noon & Meem, Qalqalah, Madd, Lam & Ra) avec bilan des scores détaillé par chapitre.',
+      mockExamBtn: 'Lancer l’Examen Blanc',
     },
     quiz: {
       kickerBank: (count) => `Banque locale de ${count} extraits coraniques`,
       kickerOffline: 'Progression sauvegardée hors ligne',
       title: 'Entraînement & Quiz',
       intro:
-        'Pour chaque extrait coranique, identifiez le nom exact de la règle applicable puis indiquez s’il faut prononcer une ghunna de 2 temps.',
-      modeAll: (count) => `Toutes (${count})`,
-      modeNoon: (count) => `Noon & Tanween (${count})`,
-      modeMeem: (count) => `Meem Sakinah (${count})`,
-      modeErrors: (count) => `Erreurs (${count})`,
+        'Choisissez un chapitre ou lancez l’Examen Blanc Général. Chaque extrait coranique évalue votre maîtrise en deux étapes avec correction pédagogique immédiate.',
+      scopeMockExam: 'Examen Blanc (30)',
+      scopeErrors: (count) => `Erreurs (${count})`,
+      setupKicker: 'Configuration de la session',
+      setupChooseLength: 'Choisissez le format de votre série',
+      setupModule1Sub:
+        'Banque strictement équilibrée : 50 exemples Noon & Tanween + 50 exemples Meem Sakinah (incluant Al-Izhar Mutlaq, و/ف et les 4 degrés de ghunna).',
+      setupModuleOtherSub: (count) =>
+        `Banque de ${count} exemples coraniques authentiques et vocalisés avec explication pédagogique détaillée.`,
+      setupMockExamTitle: 'Examen Blanc Général — 30 questions aléatoires',
+      setupMockExamDesc:
+        'Piochez 30 questions variées dans l’ensemble des 4 chapitres réunis (280 questions au total) et obtenez à la fin un bilan précis de vos scores chapitre par chapitre.',
+      startMockExamBtn: 'Démarrer l’Examen Blanc (30 questions)',
+      presetQuick10Title: 'Série rapide (10 questions)',
+      presetQuick10Sub: 'Révision express d’environ 3 minutes',
+      presetExam25Title: 'Série examen (25 questions)',
+      presetExam25Sub: 'Entraînement complet de niveau évaluation',
+      presetFull100Title: 'Entraînement complet (100 questions)',
+      presetFull100Sub: 'Les 50 Noon/Tanween + 50 Meem Sakinah réunis',
+      presetMeem50Title: 'Uniquement Meem Sakinah (50 questions)',
+      presetMeem50Sub: 'Izhar (dont و et ف), Idgham, Ikhfa et degrés de ghunna',
+      presetNoon50Title: 'Uniquement Noon & Tanween (50 questions)',
+      presetNoon50Sub: 'Izhar, Idgham, Mutlaq, Ikhfa, Iqlab et degrés de ghunna',
+      presetFull60Title: 'Entraînement complet (60 questions)',
+      presetFull60Sub: 'Parcourir l’intégralité des 60 exemples du module',
+      resumeBannerTitle: 'Session en cours détectée hors ligne',
+      resumeBannerProgress: (answered, total) =>
+        `${answered} / ${total} questions déjà complétées — vous pouvez reprendre là où vous vous êtes arrêté.`,
+      resumeBtn: 'Reprendre la session',
+      changeSessionBtn: 'Changer de format',
       questionLabel: 'Question',
       sessionLabel: 'Session',
       savedTotalLabel: 'Total sauvegardé',
@@ -222,44 +273,39 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       toReviewLabel: 'À retravailler',
       hideHelper: 'Masquer translittération',
       showHelper: 'Afficher translittération',
-      shuffle: 'Mélanger',
+      shuffle: 'Nouveau tirage',
       resetProgress: 'Réinitialiser',
       emptyErrorsTitle: 'Aucune erreur à retravailler',
       emptyErrorsBody:
-        'Votre liste d’erreurs est vide. Lancez une série complète pour continuer à vous entraîner sur les 25 exemples coraniques.',
-      startFullSeries: 'Démarrer la série complète',
+        'Votre liste d’erreurs est vide. Lancez une série par module ou un Examen Blanc Général pour vous tester sur nos 280 extraits coraniques.',
+      startMockExamFallback: 'Lancer l’Examen Blanc (30 questions)',
       sessionCompleteKicker: 'Session terminée',
       sessionResult: (score, total) =>
         `Résultat : ${score} / ${total} réponses exactes`,
       reviewMyErrorsBtn: (count) => `Retravailler mes erreurs (${count})`,
       newSeriesBtn: 'Nouvelle série',
+      chapterBreakdownTitle: 'Bilan détaillé par chapitre',
+      chapterBreakdownSub:
+        'Score obtenu dans chaque module évalué durant cette session.',
       pointsToReview: (count) => `Points à revoir de cette session (${count})`,
       clearErrorsTracking: 'Réinitialiser le suivi des erreurs',
       perfectSessionMsg:
         'Parfait ! Vous n’avez commis aucune erreur durant cette session.',
       seeInExplorer: 'Voir dans l’Explorateur',
       exploreChar: (char) => `Explorer ${char}`,
-      observePrompt: 'Observez la rencontre vocalisée ci-dessus.',
-      stepALegend: 'A. Quelle est la règle de Tajwid appliquée ?',
-      stepBLegend: 'B. Y a-t-il une ghunna de 2 temps ?',
+      observePrompt: 'Observez attentivement l’extrait vocalisé ci-dessus.',
       noonGroupLabel: 'Noon Sakinah (نْ) & Tanween (ــًـٍـٌ)',
       meemGroupLabel: 'Meem Sakinah (مْ)',
-      ghunnaYesOption: 'Oui — Ghunna (2 temps)',
-      ghunnaNoOption: 'Non — Sans ghunna prolongée',
       selectBothHint:
-        'Sélectionnez une règle (A) et la ghunna (B) pour valider.',
+        'Sélectionnez vos deux réponses (A et B) pour valider.',
       readyToVerifyHint: 'Prêt à vérifier votre réponse.',
       validateBtn: 'Valider ma réponse',
       verdictExact: 'Réponse exacte',
       verdictPartial: 'Réponse partielle — ajoutée aux erreurs à retravailler',
       verdictWrong: 'À retravailler — ajoutée à votre liste de révision',
-      feedbackRulePrefix: 'Règle :',
-      feedbackGhunnaPrefix: 'Ghunna 2 temps :',
-      feedbackLetterPrefix: 'Lettre :',
-      yes: 'Oui',
-      no: 'Non',
-      ghunna2Beats: 'Ghunna de 2 temps',
-      noProlongedGhunna: 'Sans ghunna prolongée',
+      feedbackStepAPrefix: 'Réponse A :',
+      feedbackStepBPrefix: 'Réponse B :',
+      feedbackChapterPrefix: 'Chapitre :',
       notePrefix: 'Note :',
       seeSummaryBtn: 'Voir le bilan',
       nextQuestionBtn: 'Question suivante',
@@ -288,17 +334,20 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       quranicExampleTitle: 'Exemple coranique',
     },
     chapters: {
-      kicker1: 'Architecture modulaire',
+      kicker1: 'Architecture modulaire · 280 questions coraniques',
       kicker2: '4 chapitres complets de Tajwid',
       title: 'Chapitres de Tajwid',
       intro:
-        'Consultez librement les 4 fiches mémo fondamentales (Noon & Meem Sakinah, Qalqalah, Madd, Lam Sakinah & Ra), accompagnées du quiz coranique et de l’explorateur de lettres.',
+        'Consultez les 4 fiches mémo fondamentales et entraînez-vous sur le quiz dédié à chaque chapitre (100 questions pour le Module 01, 60 questions chacun pour les Modules 02, 03 et 04).',
       modulePrefix: 'Module',
       availableStatus: 'Disponible',
       openMemoBtn: 'Ouvrir la Fiche Mémo',
       quizBtn: (count) => `Quiz (${count} questions)`,
       explorerBtn: 'Explorateur',
-      memoReadyNote: 'Fiche mémo complète disponible hors ligne.',
+      mockExamTitle: 'Examen Blanc Général (30 questions · 4 modules)',
+      mockExamDesc:
+        'Testez l’ensemble de vos acquis sur un tirage aléatoire issu des 280 questions, avec un bilan détaillé par chapitre.',
+      mockExamBtn: 'Lancer l’Examen Blanc',
     },
     pwa: {
       installApp: 'Installer l’application',
@@ -318,7 +367,7 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
         'Mode hors ligne — Données et polices chargées localement',
     },
     footer: {
-      line1: 'Tajwid Clair · Programme complet de révision du Tajwid',
+      line1: 'Tajwid Clair · Programme complet de révision du Tajwid (280 questions)',
       line2:
         'Lecture Hafs ‘an ‘Asim · Disponible 100 % hors ligne (polices arabes et progression en cache local)',
     },
@@ -363,23 +412,53 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       ghunnaRanksTitle: 'مراتب الغنّة الأربعة',
       ghunnaRanksIntro:
         'قسّم علماء التجويد الغنّة من حيث كمالها وزمنها إلى أربع مراتب دقيقة، تبدأ بأكملها ظهوراً وتنتهي بأدناها.',
-      readyForQuizTitle: 'هل أنت مستعد لاختبار إتقانك على أمثلة قرآنية ؟',
-      readyForQuizSub:
-        '٢٥ سؤالاً قرآنياً مضبوطاً بالشكل، تشمل استثناء الإظهار المطلق وتنبيه الواو والفاء.',
-      goToQuizBtn: 'الانتقال إلى الاختبار التفاعلي',
+      readyForQuizTitle: 'هل أنت مستعد لاختبار إتقانك في هذه الوحدة ؟',
+      readyForQuizSubModule: (count) =>
+        `${count} مثالاً قرآنياً مضبوطاً بالشكل مع تصحيح وشرح تجويدي فوري.`,
+      goToQuizBtn: 'ابدأ اختبار هذه الوحدة',
       lettersLabel: 'الحروف المختصّة',
       notePrefix: 'تنبيه :',
+      mockExamKicker: 'تقييم شامل · ٤ وحدات · ٢٨٠ سؤالاً في البنك',
+      mockExamTitle: 'الامتحان التجريبي الشامل (٣٠ سؤالاً)',
+      mockExamSub:
+        'سحب عشوائي متوازن من الوحدات الأربع (النون والميم، القلقلة، المدود، اللام والراء) مع تقرير مفصّل للنتائج حسب كل وحدة.',
+      mockExamBtn: 'ابدأ الامتحان الشامل',
     },
     quiz: {
       kickerBank: (count) => `بنك محلّي يضم ${count} مثالاً قرآنياً مشكولاً`,
       kickerOffline: 'يُحفظ التقدّم تلقائياً دون إنترنت',
       title: 'الاختبار التفاعلي',
       intro:
-        'لكل مثال قرآني، حدّد اسم الحكم التجويدي الصحيح أوّلاً، ثم بيّن هل فيه غنّة بمقدار حركتين أم لا.',
-      modeAll: (count) => `جميع الأحكام (${count})`,
-      modeNoon: (count) => `النون والتنوين (${count})`,
-      modeMeem: (count) => `الميم الساكنة (${count})`,
-      modeErrors: (count) => `أخطاء للمراجعة (${count})`,
+        'اختر وحدةً محدّدة أو ابدأ الامتحان التجريبي الشامل. يُقيّم كل مثال قرآني إتقانك على مرحلتين مع تعليل تجويدي واضح وفوري.',
+      scopeMockExam: 'امتحان شامل (٣٠)',
+      scopeErrors: (count) => `أخطاء للمراجعة (${count})`,
+      setupKicker: 'إعداد جولة التدريب',
+      setupChooseLength: 'اختر طول الجلسة المناسبة لك',
+      setupModule1Sub:
+        'بنك متوازن بدقّة : ٥٠ سؤالاً للنون الساكنة والتنوين + ٥٠ سؤالاً للميم الساكنة (شاملةً الإظهار المطلق والواو والفاء ومراتب الغنّة).',
+      setupModuleOtherSub: (count) =>
+        `بنك متكامل من ${count} مثالاً قرآنياً موثّقاً ومشكولاً مع شرح تجويدي وافٍ لكل إجابة.`,
+      setupMockExamTitle: 'الامتحان التجريبي الشامل — ٣٠ سؤالاً عشوائياً',
+      setupMockExamDesc:
+        'تُختار ٣٠ مسألة قرآنية متنوّعة من جميع الوحدات الأربع (٢٨٠ سؤالاً إجمالاً) مع عرض تفصيلي لنتائجك في كل باب عند الانتهاء.',
+      startMockExamBtn: 'بدء الامتحان الشامل (٣٠ سؤالاً)',
+      presetQuick10Title: 'جولة سريعة (١٠ أسئلة)',
+      presetQuick10Sub: 'مراجعة مركّزة خلال ٣ دقائق تقريباً',
+      presetExam25Title: 'جولة امتحان (٢٥ سؤالاً)',
+      presetExam25Sub: 'تدريب متكامل بمستوى التقييم الفعلي',
+      presetFull100Title: 'تدريب شامل كامل (١٠٠ سؤال)',
+      presetFull100Sub: 'جميع أسئلة النون والتنوين (٥٠) والميم الساكنة (٥٠)',
+      presetMeem50Title: 'الميم الساكنة فقط (٥٠ سؤالاً)',
+      presetMeem50Sub: 'الإظهار (مع الواو والفاء) والإدغام والإخفاء ومراتب الغنّة',
+      presetNoon50Title: 'النون والتنوين فقط (٥٠ سؤالاً)',
+      presetNoon50Sub: 'الإظهار والإدغام والمطلق والإخفاء والإقلاب ومراتب الغنّة',
+      presetFull60Title: 'تدريب شامل كامل (٦٠ سؤالاً)',
+      presetFull60Sub: 'تغطية جميع الأمثلة القرآنية الستّين في هذه الوحدة',
+      resumeBannerTitle: 'توجد جلسة غير مكتملة محفوظة محلياً',
+      resumeBannerProgress: (answered, total) =>
+        `أجبت عن ${answered} من أصل ${total} سؤالاً — يمكنك المتابعة من حيث توقفت.`,
+      resumeBtn: 'استئناف الجلسة',
+      changeSessionBtn: 'تغيير نوع الجلسة',
       questionLabel: 'السؤال',
       sessionLabel: 'الجلسة',
       savedTotalLabel: 'المجموع المحفوظ',
@@ -388,44 +467,38 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       toReviewLabel: 'للمراجعة',
       hideHelper: 'إخفاء موضع السورة',
       showHelper: 'إظهار موضع السورة',
-      shuffle: 'ترتيب عشوائي',
+      shuffle: 'سحب جديد',
       resetProgress: 'إعادة الضبط',
       emptyErrorsTitle: 'لا توجد أخطاء للمراجعة',
       emptyErrorsBody:
-        'قائمة الأخطاء فارغة تماماً. يمكنك بدء جولة كاملة لمواصلة التدريب على الأمثلة القرآنية الخمسة والعشرين.',
-      startFullSeries: 'بدء الجولة الكاملة',
+        'قائمة الأخطاء فارغة تماماً. ابدأ جولة في أي وحدة أو خُض الامتحان التجريبي الشامل للتدرّب على الأمثلة القرآنية الـ ٢٨٠.',
+      startMockExamFallback: 'بدء الامتحان الشامل (٣٠ سؤالاً)',
       sessionCompleteKicker: 'انتهت الجولة',
       sessionResult: (score, total) =>
         `النتيجة : ${score} من ${total} إجابات صحيحة بالكامل`,
       reviewMyErrorsBtn: (count) => `مراجعة أخطائي (${count})`,
       newSeriesBtn: 'جولة جديدة',
+      chapterBreakdownTitle: 'نتائج الأداء حسب كل وحدة',
+      chapterBreakdownSub: 'تفصيل الدرجات التي حقّقتها في كل باب خلال هذه الجولة.',
       pointsToReview: (count) => `أمثلة تحتاج إلى مراجعة في هذه الجولة (${count})`,
       clearErrorsTracking: 'مسح قائمة الأخطاء المحفوظة',
       perfectSessionMsg: 'أحسنت ! لم ترتكب أي خطأ خلال هذه الجولة.',
       seeInExplorer: 'عرض في مستكشف الحروف',
       exploreChar: (char) => `استكشاف حرف ${char}`,
-      observePrompt: 'تأمّل التقاء الحرف الساكن أو التنوين بما بعده في المثال أعلاه.',
-      stepALegend: 'أولاً : ما اسم الحكم التجويدي المطبّق ؟',
-      stepBLegend: 'ثانياً : هل توجد غنّة بمقدار حركتين ؟',
+      observePrompt: 'تأمّل المثال القرآني المضبوط بالشكل أعلاه بدقّة.',
       noonGroupLabel: 'أحكام النون الساكنة (نْ) والتنوين (ــًـٍـٌ)',
       meemGroupLabel: 'أحكام الميم الساكنة (مْ)',
-      ghunnaYesOption: 'نعم — غنّة بمقدار حركتين',
-      ghunnaNoOption: 'لا — بغير غنّة مطوّلة',
-      selectBothHint: 'اختر الحكم (أولاً) وحكم الغنّة (ثانياً) للتحقّق.',
+      selectBothHint: 'اختر الإجابة الأولى (أولاً) والثانية (ثانياً) للتحقّق.',
       readyToVerifyHint: 'جاهز للتحقّق من إجابتك.',
       validateBtn: 'تحقّق من الإجابة',
       verdictExact: 'إجابة صحيحة تماماً',
       verdictPartial: 'إجابة جزئية — أُضيفت إلى قائمة المراجعة',
       verdictWrong: 'تحتاج إلى مراجعة — أُضيفت إلى قائمة أخطائك',
-      feedbackRulePrefix: 'الحكم :',
-      feedbackGhunnaPrefix: 'الغنّة (حركتان) :',
-      feedbackLetterPrefix: 'الحرف اللاحق :',
-      yes: 'نعم',
-      no: 'لا',
-      ghunna2Beats: 'غنّة بمقدار حركتين',
-      noProlongedGhunna: 'بغير غنّة مطوّلة',
+      feedbackStepAPrefix: 'أولاً :',
+      feedbackStepBPrefix: 'ثانياً :',
+      feedbackChapterPrefix: 'الوحدة :',
       notePrefix: 'فائدة :',
-      seeSummaryBtn: 'عرض النتيجة النهائية',
+      seeSummaryBtn: 'عرض التقرير النهائي',
       nextQuestionBtn: 'السؤال التالي',
     },
     explorer: {
@@ -451,17 +524,20 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
       quranicExampleTitle: 'مثال قرآني مضبوط',
     },
     chapters: {
-      kicker1: 'بنية تعليمية متدرّجة',
+      kicker1: 'بنية تعليمية متدرّجة · ٢٨٠ سؤالاً قرآنياً',
       kicker2: '٤ وحدات أساسية في علم التجويد',
       title: 'وحدات التجويد',
       intro:
-        'تصفّح البطاقات التلخيصية الأربع الكاملة (النون والميم الساكنتين، القلقلة، المدود، اللام الساكنة والراء)، مع الاختبار التفاعلي ومستكشف الحروف.',
+        'تصفّح البطاقات التلخيصية الأربع الكاملة وتدرّب على الاختبار المخصّص لكل وحدة (١٠٠ سؤال للوحدة الأولى، و٦٠ سؤالاً لكل من الوحدات الثانية والثالثة والرابعة).',
       modulePrefix: 'الوحدة',
       availableStatus: 'متاحة الآن',
       openMemoBtn: 'فتح البطاقة التلخيصية',
       quizBtn: (count) => `الاختبار (${count} سؤالاً)`,
       explorerBtn: 'مستكشف الحروف',
-      memoReadyNote: 'البطاقة التلخيصية الكاملة متاحة دون اتصال بالإنترنت.',
+      mockExamTitle: 'الامتحان التجريبي الشامل (٣٠ سؤالاً · ٤ وحدات)',
+      mockExamDesc:
+        'اختبر إتقانك الشامل عبر سحب عشوائي من جميع الأسئلة الـ ٢٨٠ مع تقرير تفصيلي للنتائج حسب كل وحدة.',
+      mockExamBtn: 'ابدأ الامتحان الشامل',
     },
     pwa: {
       installApp: 'تثبيت التطبيق',
@@ -481,7 +557,7 @@ export const UI_STRINGS: Record<Language, UIStrings> = {
         'الوضع دون اتصال — جميع البيانات والخطوط العربية مخزّنة محلياً',
     },
     footer: {
-      line1: 'تجويد واضح · برنامج تفاعلي لتعلّم ومراجعة أحكام التجويد',
+      line1: 'تجويد واضح · برنامج تفاعلي متكامل لتعلّم ومراجعة التجويد (٢٨٠ سؤالاً)',
       line2:
         'برواية حفص عن عاصم · يعمل ١٠٠٪ دون إنترنت (الخطوط العربية والتقدّم محفوظة محلياً)',
     },

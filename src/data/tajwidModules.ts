@@ -2,9 +2,6 @@ import {
   ExtendedRuleColor,
   ExtraModuleMemo,
   GhunnaRank,
-  LocalizedText,
-  QuizRuleId,
-  RuleFamily,
   RuleTheme,
   TajwidModule,
 } from '../types/tajwid';
@@ -155,82 +152,6 @@ export const RULE_THEMES: Record<ExtendedRuleColor, RuleTheme> = {
     activeRing: 'ring-teal-700 dark:ring-teal-400',
   },
 };
-
-export interface QuizRuleOption {
-  id: QuizRuleId;
-  label: LocalizedText;
-  arabicLabel: string;
-  context: 'noon' | 'meem';
-  family: RuleFamily;
-  shortHint: LocalizedText;
-}
-
-export const QUIZ_RULE_OPTIONS: QuizRuleOption[] = [
-  {
-    id: 'noon_izhar',
-    label: { fr: 'Al-Izhar', ar: 'الإظهار الحلقي' },
-    arabicLabel: 'الإظهار الحلقي',
-    context: 'noon',
-    family: 'izhar',
-    shortHint: { fr: '6 lettres de la gorge', ar: '٦ أحرف حلقية' },
-  },
-  {
-    id: 'noon_idgham',
-    label: { fr: 'Al-Idgham', ar: 'الإدغام' },
-    arabicLabel: 'الإدغام',
-    context: 'noon',
-    family: 'idgham',
-    shortHint: { fr: 'Lettres de يَرْمَلُون', ar: 'أحرف يَرْمَلُون' },
-  },
-  {
-    id: 'noon_ikhfa',
-    label: { fr: 'Al-Ikhfa', ar: 'الإخفاء الحقيقي' },
-    arabicLabel: 'الإخفاء الحقيقي',
-    context: 'noon',
-    family: 'ikhfa',
-    shortHint: { fr: '15 lettres restantes', ar: '١٥ حرفاً متبقياً' },
-  },
-  {
-    id: 'noon_iqlab',
-    label: { fr: 'Al-Iqlab', ar: 'الإقلاب' },
-    arabicLabel: 'الإقلاب',
-    context: 'noon',
-    family: 'iqlab',
-    shortHint: { fr: 'Devant ب (Ba)', ar: 'عند حرف الباء (ب)' },
-  },
-  {
-    id: 'noon_izhar_mutlaq',
-    label: { fr: 'Al-Izhar Mutlaq', ar: 'الإظهار المطلق' },
-    arabicLabel: 'الإظهار المطلق',
-    context: 'noon',
-    family: 'izhar',
-    shortHint: { fr: 'Exception dans un même mot', ar: 'استثناء في كلمة واحدة' },
-  },
-  {
-    id: 'meem_izhar_shafawi',
-    label: { fr: 'Al-Izhar Ash-Shafawi', ar: 'الإظهار الشفوي' },
-    arabicLabel: 'الإظهار الشفوي',
-    context: 'meem',
-    family: 'izhar',
-    shortHint: { fr: '26 lettres (sauf م et ب)', ar: '٢٦ حرفاً عدا الميم والباء' },
-  },
-  {
-    id: 'meem_idgham_shafawi',
-    label: { fr: 'Al-Idgham Ash-Shafawi', ar: 'الإدغام الشفوي' },
-    arabicLabel: 'الإدغام الشفوي',
-    context: 'meem',
-    family: 'idgham',
-    shortHint: { fr: 'Devant م (Mim)', ar: 'عند حرف الميم (م)' },
-  },
-  {
-    id: 'meem_ikhfa_shafawi',
-    label: { fr: 'Al-Ikhfa Ash-Shafawi', ar: 'الإخفاء الشفوي' },
-    arabicLabel: 'الإخفاء الشفوي',
-    context: 'meem',
-    family: 'ikhfa',
-    shortHint: { fr: 'Devant ب (Ba)', ar: 'عند حرف الباء (ب)' },
-  },
-];
 
 export const GHUNNA_RANKS: GhunnaRank[] = [
   {
@@ -386,7 +307,7 @@ export const TAJWID_MODULES: TajwidModule[] = [
         ar: 'مراتب الغنّة الأربعة (أكمل ما تكون إلى أنقص ما تكون)',
       },
     ],
-    questionCount: 25,
+    questionCount: 100,
   },
   {
     id: 'qalqalah',
@@ -411,6 +332,7 @@ export const TAJWID_MODULES: TajwidModule[] = [
       { fr: 'Qalqalah Kubra (majeure)', ar: 'القلقلة الكبرى (عند الوقف على الساكن)' },
       { fr: 'Qalqalah Akbar (à l’arrêt sur shaddah)', ar: 'القلقلة الأكبر (عند الوقف على المشدّد)' },
     ],
+    questionCount: 60,
   },
   {
     id: 'madd',
@@ -435,6 +357,7 @@ export const TAJWID_MODULES: TajwidModule[] = [
       { fr: 'Madd ‘Arid lis-Sukun (2, 4 ou 6 temps)', ar: 'المد العارض للسكون (٢ أو ٤ أو ٦ حركات)' },
       { fr: 'Madd Lazim (obligatoire · 6 temps)', ar: 'المد اللازم الكلمي والحرفي (٦ حركات)' },
     ],
+    questionCount: 60,
   },
   {
     id: 'lam-sakinah',
@@ -471,6 +394,7 @@ export const TAJWID_MODULES: TajwidModule[] = [
         ar: 'حالات تفخيم الراء وترقيقها',
       },
     ],
+    questionCount: 60,
   },
 ];
 

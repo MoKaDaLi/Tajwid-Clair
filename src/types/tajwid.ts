@@ -10,6 +10,10 @@ export type ModuleId =
   | 'madd'
   | 'lam-sakinah';
 
+export type QuizScope = ModuleId | 'mock-exam' | 'errors';
+
+export type Module1Subset = 'all' | 'noon' | 'meem';
+
 export type ContextType = 'noon' | 'meem';
 
 export type RuleFamily = 'izhar' | 'idgham' | 'ikhfa' | 'iqlab';
@@ -21,15 +25,16 @@ export type ExtendedRuleColor =
   | 'tafkhim'
   | 'tarqiq';
 
-export type QuizRuleId =
-  | 'noon_izhar'
-  | 'noon_idgham'
-  | 'noon_ikhfa'
-  | 'noon_iqlab'
-  | 'noon_izhar_mutlaq'
-  | 'meem_izhar_shafawi'
-  | 'meem_idgham_shafawi'
-  | 'meem_ikhfa_shafawi';
+export type QuizStepGroupId =
+  | 'm1_rules'
+  | 'm1_ghunna_rank'
+  | 'm1_ghunna_bool'
+  | 'm2_letters'
+  | 'm2_degree'
+  | 'm3_types'
+  | 'm3_duration'
+  | 'm4_target'
+  | 'm4_effect';
 
 export interface LocalizedText {
   fr: string;
@@ -152,21 +157,34 @@ export interface ArabicLetterEntry {
   meem: LetterRuleDetail;
 }
 
+export interface QuizChoiceOption {
+  id: string;
+  label: LocalizedText;
+  arabicSub?: string;
+  group?: 'noon' | 'meem';
+  isArabicLetter?: boolean;
+}
+
 export interface QuizQuestion {
   id: string;
-  context: ContextType;
-  sourceForm: LocalizedText;
+  moduleId: ModuleId;
+  subContext?: ContextType;
   arabic: string;
   transliteration: string;
   translation: LocalizedText;
   surahRef: LocalizedText;
-  targetLetter: string;
-  targetLetterName: LocalizedText;
-  correctRuleId: QuizRuleId;
-  correctFamily: RuleFamily;
-  hasGhunna: boolean;
+  focusLabel?: LocalizedText;
+  stepAGroup: QuizStepGroupId;
+  stepBGroup: QuizStepGroupId;
+  correctStepA: string;
+  correctStepB: string;
+  colorFamily: ExtendedRuleColor;
   explanation: LocalizedText;
   specialNote?: LocalizedText;
+  explorerLink?: {
+    context: ContextType;
+    letter: string;
+  };
 }
 
 export interface TajwidModule {
@@ -178,5 +196,5 @@ export interface TajwidModule {
   status: 'available' | 'coming_soon';
   summary: LocalizedText;
   topics: LocalizedText[];
-  questionCount?: number;
+  questionCount: number;
 }

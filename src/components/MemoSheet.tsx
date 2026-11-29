@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, ArrowUpRight, Info } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ArrowUpRight, Award, Info } from 'lucide-react';
 import { UI_STRINGS } from '../data/i18n';
 import { COMPARATIVE_ROWS } from '../data/noonMeemData';
 import {
@@ -21,7 +21,8 @@ interface MemoSheetProps {
   activeModule: ModuleId;
   onSelectModule: (moduleId: ModuleId) => void;
   onInspectLetter: (context: ContextType, letterChar: string) => void;
-  onStartQuiz: () => void;
+  onStartModuleQuiz: (moduleId: ModuleId) => void;
+  onStartMockExam: () => void;
 }
 
 type GhunnaFilter = 'all' | 'with_ghunna' | 'without_ghunna';
@@ -31,7 +32,8 @@ export function MemoSheet({
   activeModule,
   onSelectModule,
   onInspectLetter,
-  onStartQuiz,
+  onStartModuleQuiz,
+  onStartMockExam,
 }: MemoSheetProps) {
   const [ghunnaFilter, setGhunnaFilter] = useState<GhunnaFilter>('all');
   const t = UI_STRINGS[lang].memo;
@@ -114,6 +116,30 @@ export function MemoSheet({
           })}
         </div>
       </div>
+
+      {/* General Mock Exam Banner (Home Entry Point) */}
+      <section className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-emerald-700 dark:border-t-emerald-400 rounded-xl px-5 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <p className="text-xs font-medium text-emerald-800 dark:text-emerald-300">
+            {t.mockExamKicker}
+          </p>
+          <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-[#F8FAFC]">
+            {t.mockExamTitle}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] max-w-2xl leading-relaxed">
+            {t.mockExamSub}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onStartMockExam}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 bg-slate-900 dark:bg-emerald-400 rounded-lg hover:bg-slate-800 dark:hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-emerald-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F172A]"
+        >
+          <Award className="w-4 h-4" aria-hidden="true" />
+          <span>{t.mockExamBtn}</span>
+          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+        </button>
+      </section>
 
       {/* MODULE 01: NOON SAKINAH, TANWEEN & MEEM SAKINAH + 4 GHUNNA RANKS */}
       {activeModule === 'noon-meem-sakinah' ? (
@@ -842,15 +868,15 @@ export function MemoSheet({
             {t.readyForQuizTitle}
           </p>
           <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
-            {t.readyForQuizSub}
+            {t.readyForQuizSubModule(activeModMeta.questionCount)}
           </p>
         </div>
         <button
           type="button"
-          onClick={onStartQuiz}
+          onClick={() => onStartModuleQuiz(activeModule)}
           className="px-5 py-2.5 text-sm font-medium text-white dark:text-slate-950 bg-slate-900 dark:bg-emerald-400 rounded-lg hover:bg-slate-800 dark:hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-emerald-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F172A]"
         >
-          {t.goToQuizBtn}
+          {t.goToQuizBtn} ({activeModMeta.questionCount})
         </button>
       </section>
     </div>

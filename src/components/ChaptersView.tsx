@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, Award, BookOpen } from 'lucide-react';
 import { UI_STRINGS } from '../data/i18n';
 import { TAJWID_MODULES } from '../data/tajwidModules';
 import { ActiveTab, Language, ModuleId } from '../types/tajwid';
@@ -7,12 +7,14 @@ interface ChaptersViewProps {
   lang: Language;
   activeModule: ModuleId;
   onOpenModule: (moduleId: ModuleId, tab?: ActiveTab) => void;
+  onStartMockExam: () => void;
 }
 
 export function ChaptersView({
   lang,
   activeModule,
   onOpenModule,
+  onStartMockExam,
 }: ChaptersViewProps) {
   const t = UI_STRINGS[lang].chapters;
 
@@ -30,6 +32,27 @@ export function ChaptersView({
         <p className="text-sm sm:text-base text-slate-600 dark:text-[#94A3B8] leading-relaxed">
           {t.intro}
         </p>
+      </section>
+
+      {/* General Mock Exam Banner */}
+      <section className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-emerald-700 dark:border-t-emerald-400 rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h2 className="font-display text-lg sm:text-xl font-semibold text-slate-950 dark:text-[#F8FAFC]">
+            {t.mockExamTitle}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] max-w-2xl leading-relaxed">
+            {t.mockExamDesc}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onStartMockExam}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 bg-slate-900 dark:bg-emerald-400 rounded-lg hover:bg-slate-800 dark:hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
+        >
+          <Award className="w-4 h-4" aria-hidden="true" />
+          <span>{t.mockExamBtn}</span>
+          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+        </button>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -103,23 +126,21 @@ export function ChaptersView({
                     aria-hidden="true"
                   />
                 </button>
-                {mod.questionCount && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onOpenModule(mod.id, 'quiz')}
-                      className="px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F8FAFC] bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-                    >
-                      {t.quizBtn(mod.questionCount)}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenModule(mod.id, 'explorer')}
-                      className="px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      {t.explorerBtn}
-                    </button>
-                  </>
+                <button
+                  type="button"
+                  onClick={() => onOpenModule(mod.id, 'quiz')}
+                  className="px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F8FAFC] bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+                >
+                  {t.quizBtn(mod.questionCount)}
+                </button>
+                {mod.id === 'noon-meem-sakinah' && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenModule(mod.id, 'explorer')}
+                    className="px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    {t.explorerBtn}
+                  </button>
                 )}
               </div>
             </article>

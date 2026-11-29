@@ -1,12 +1,21 @@
-import { QUIZ_QUESTIONS } from '../data/noonMeemData';
-import { Language, QuizQuestion, ThemeMode } from '../types/tajwid';
+import { ALL_QUIZ_QUESTIONS } from '../data/allQuizQuestions';
+import {
+  Language,
+  Module1Subset,
+  ModuleId,
+  QuizQuestion,
+  QuizScope,
+  ThemeMode,
+} from '../types/tajwid';
 
-const QUESTION_BANK_KEY = 'tajwid_clair_question_bank_v2';
+const QUESTION_BANK_KEY = 'tajwid_clair_question_bank_v3';
 const PROGRESS_KEY = 'tajwid_clair_progress_v1';
-const ACTIVE_SESSION_KEY = 'tajwid_clair_active_session_v1';
+const ACTIVE_SESSION_KEY = 'tajwid_clair_active_session_v2';
 const LEGACY_MISSED_KEY = 'tajwid_clair_missed_q_v1';
 const LANGUAGE_KEY = 'tajwid_clair_lang_v1';
 const THEME_KEY = 'tajwid_clair_theme_v1';
+
+const VALID_QUESTION_IDS = new Set(ALL_QUIZ_QUESTIONS.map((q) => q.id));
 
 export interface StoredProgress {
   totalAnswered: number;
@@ -18,13 +27,21 @@ export interface StoredProgress {
   lastUpdated: string | null;
 }
 
+export interface SessionAnswerRecord {
+  questionId: string;
+  moduleId: ModuleId;
+  correct: boolean;
+}
+
 export interface StoredQuizSession {
-  mode: 'all' | 'noon' | 'meem' | 'errors';
+  scope: QuizScope;
+  m1Subset: Module1Subset;
   deckIds: string[];
   currentIndex: number;
   sessionScore: number;
   sessionAnswered: number;
   sessionMissedIds: string[];
+  sessionResults: SessionAnswerRecord[];
 }
 
 export const DEFAULT_PROGRESS: StoredProgress = {
@@ -74,7 +91,7 @@ export function saveStoredTheme(theme: ThemeMode): void {
 }
 
 /**
- * Ensures the full bilingual question bank is persisted in localStorage for 100% offline access.
+ * Ensures the full 280-question bilingual bank is persisted in localStorage for 100% offline access.
  */
 export function syncAndLoadQuestionBank(): QuizQuestion[] {
   try {
@@ -86,9 +103,9 @@ export function syncAndLoadQuestionBank(): QuizQuestion[] {
       };
       if (
         parsed &&
-        parsed.version === 2 &&
+        parsed.version === 3 &&
         Array.isArray(parsed.questions) &&
-        parsed.questions.length === QUIZ_QUESTIONS.length
+        parsed.questions.length === ALL_QUIZ_QUESTIONS.length
       ) {
         return parsed.questions;
       }
@@ -96,15 +113,15 @@ export function syncAndLoadQuestionBank(): QuizQuestion[] {
     window.localStorage.setItem(
       QUESTION_BANK_KEY,
       JSON.stringify({
-        version: 2,
+        version: 3,
         savedAt: new Date().toISOString(),
-        questions: QUIZ_QUESTIONS,
+        questions: ALL_QUIZ_QUESTIONS,
       })
     );
   } catch {
     // Fallback gracefully if storage is unavailable
   }
-  return QUIZ_QUESTIONS;
+  return ALL_QUIZ_QUESTIONS;
 }
 
 export function loadStoredProgress(): StoredProgress {
@@ -122,10 +139,16 @@ export function loadStoredProgress(): StoredProgress {
         bestStreak:
           typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0,
         missedIds: Array.isArray(parsed.missedIds)
-          ? parsed.missedIds.filter((id): id is string => typeof id === 'string')
+          ? parsed.missedIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && VALID_QUESTION_IDS.has(id)
+            )
           : [],
         masteredIds: Array.isArray(parsed.masteredIds)
-          ? parsed.masteredIds.filter((id): id is string => typeof id === 'string')
+          ? parsed.masteredIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && VALID_QUESTION_IDS.has(id)
+            )
           : [],
         lastUpdated:
           typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : null,
@@ -139,7 +162,8 @@ export function loadStoredProgress(): StoredProgress {
         const migrated: StoredProgress = {
           ...DEFAULT_PROGRESS,
           missedIds: legacyParsed.filter(
-            (id): id is string => typeof id === 'string'
+            (id): id is string =>
+              typeof id === 'string' && VALID_QUESTION_IDS.has(id)
           ),
           lastUpdated: new Date().toISOString(),
         };
@@ -161,6 +185,15 @@ export function saveStoredProgress(progress: StoredProgress): void {
   }
 }
 
+const VALID_SCOPES: QuizScope[] = [
+  'noon-meem-sakinah',
+  'qalqalah',
+  'madd',
+  'lam-sakinah',
+  'mock-exam',
+  'errors',
+];
+
 export function loadActiveQuizSession(): StoredQuizSession | null {
   try {
     const raw = window.localStorage.getItem(ACTIVE_SESSION_KEY);
@@ -175,24 +208,47 @@ export function loadActiveQuizSession(): StoredQuizSession | null {
     ) {
       return null;
     }
+    const deckIds = parsed.deckIds.filter(
+      (id): id is string => typeof id === 'string' && VALID_QUESTION_IDS.has(id)
+    );
+    if (deckIds.length === 0) return null;
+
+    const scope: QuizScope =
+      parsed.scope && VALID_SCOPES.includes(parsed.scope)
+        ? parsed.scope
+        : 'noon-meem-sakinah';
+
+    const m1Subset: Module1Subset =
+      parsed.m1Subset === 'noon' || parsed.m1Subset === 'meem'
+        ? parsed.m1Subset
+        : 'all';
+
+    const sessionResults: SessionAnswerRecord[] = Array.isArray(
+      parsed.sessionResults
+    )
+      ? parsed.sessionResults.filter(
+          (r): r is SessionAnswerRecord =>
+            Boolean(r) &&
+            typeof r.questionId === 'string' &&
+            typeof r.moduleId === 'string' &&
+            typeof r.correct === 'boolean'
+        )
+      : [];
+
     return {
-      mode:
-        parsed.mode === 'noon' ||
-        parsed.mode === 'meem' ||
-        parsed.mode === 'errors'
-          ? parsed.mode
-          : 'all',
-      deckIds: parsed.deckIds.filter(
-        (id): id is string => typeof id === 'string'
-      ),
-      currentIndex: Math.max(0, parsed.currentIndex),
+      scope,
+      m1Subset,
+      deckIds,
+      currentIndex: Math.min(Math.max(0, parsed.currentIndex), deckIds.length - 1),
       sessionScore: Math.max(0, parsed.sessionScore),
       sessionAnswered: Math.max(0, parsed.sessionAnswered),
       sessionMissedIds: Array.isArray(parsed.sessionMissedIds)
         ? parsed.sessionMissedIds.filter(
-            (id): id is string => typeof id === 'string'
+            (id): id is string =>
+              typeof id === 'string' && VALID_QUESTION_IDS.has(id)
           )
         : [],
+      sessionResults,
     };
   } catch {
     return null;

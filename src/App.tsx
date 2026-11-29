@@ -5,7 +5,7 @@ import { LetterExplorer } from './components/LetterExplorer';
 import { MemoSheet } from './components/MemoSheet';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
-import { QuizMode, QuizTrainer } from './components/QuizTrainer';
+import { QuizTrainer } from './components/QuizTrainer';
 import { UI_STRINGS } from './data/i18n';
 import {
   ActiveTab,
@@ -13,6 +13,7 @@ import {
   Language,
   ModuleId,
   QuizQuestion,
+  QuizScope,
   ThemeMode,
 } from './types/tajwid';
 import {
@@ -44,8 +45,8 @@ export default function App() {
     loadStoredProgress()
   );
 
-  const [quizInitialMode, setQuizInitialMode] = useState<QuizMode>('all');
-  const [forceFreshQuizMode, setForceFreshQuizMode] = useState(false);
+  const [quizScope, setQuizScope] = useState<QuizScope>('noon-meem-sakinah');
+  const [autoStartScope, setAutoStartScope] = useState(false);
   const [quizSessionNonce, setQuizSessionNonce] = useState(0);
 
   // Sync HTML dir/lang & document title + persist language offline
@@ -135,29 +136,56 @@ export default function App() {
     setProgress(DEFAULT_PROGRESS);
   }, []);
 
-  const handleStartErrorReview = useCallback(() => {
-    setQuizInitialMode('errors');
-    setForceFreshQuizMode(true);
-    setQuizSessionNonce((n) => n + 1);
-    setActiveTab('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const openQuizWithScope = useCallback(
+    (scope: QuizScope, autoStart: boolean) => {
+      setQuizScope(scope);
+      setAutoStartScope(autoStart);
+      setQuizSessionNonce((n) => n + 1);
+      setActiveTab('quiz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
 
-  const handleSelectTab = useCallback((tab: ActiveTab) => {
-    if (tab === 'quiz') {
-      setQuizInitialMode('all');
-      setForceFreshQuizMode(false);
-    }
-    setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleStartErrorReview = useCallback(() => {
+    openQuizWithScope('errors', true);
+  }, [openQuizWithScope]);
+
+  const handleStartMockExam = useCallback(() => {
+    openQuizWithScope('mock-exam', true);
+  }, [openQuizWithScope]);
+
+  const handleStartModuleQuiz = useCallback(
+    (moduleId: ModuleId) => {
+      setActiveModule(moduleId);
+      openQuizWithScope(moduleId, false);
+    },
+    [openQuizWithScope]
+  );
+
+  const handleSelectTab = useCallback(
+    (tab: ActiveTab) => {
+      if (tab === 'quiz') {
+        openQuizWithScope(activeModule, false);
+        return;
+      }
+      setActiveTab(tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeModule, openQuizWithScope]
+  );
 
   const handleOpenModule = useCallback(
     (moduleId: ModuleId, tab: ActiveTab = 'memo') => {
       setActiveModule(moduleId);
-      handleSelectTab(tab);
+      if (tab === 'quiz') {
+        openQuizWithScope(moduleId, false);
+        return;
+      }
+      setActiveTab(tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [handleSelectTab]
+    [openQuizWithScope]
   );
 
   const footerStrings = UI_STRINGS[lang].footer;
@@ -182,7 +210,8 @@ export default function App() {
             activeModule={activeModule}
             onSelectModule={setActiveModule}
             onInspectLetter={handleInspectLetter}
-            onStartQuiz={() => handleSelectTab('quiz')}
+            onStartModuleQuiz={handleStartModuleQuiz}
+            onStartMockExam={handleStartMockExam}
           />
         )}
 
@@ -196,8 +225,8 @@ export default function App() {
             onClearMissed={handleClearMissed}
             onResetProgress={handleResetProgress}
             onInspectLetter={handleInspectLetter}
-            initialMode={quizInitialMode}
-            forceFreshMode={forceFreshQuizMode}
+            initialScope={quizScope}
+            autoStartScope={autoStartScope}
           />
         )}
 
@@ -216,6 +245,7 @@ export default function App() {
             lang={lang}
             activeModule={activeModule}
             onOpenModule={handleOpenModule}
+            onStartMockExam={handleStartMockExam}
           />
         )}
       </main>
