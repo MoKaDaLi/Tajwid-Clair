@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Fraunces", Georgia, serif;
@@ -14,6 +15,26 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+  }
+
+  /* In 100% Arabic RTL mode, use Scheherazade New with comfortable sizing for full Tashkeel legibility */
+  html[lang="ar"] {
+    font-family: var(--font-arabic);
+    font-size: 17px;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] p,
+  html[lang="ar"] li,
+  html[lang="ar"] button {
+    line-height: 1.75;
   }
 }
 

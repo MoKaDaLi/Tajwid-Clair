@@ -1,8 +1,25 @@
+export type Language = 'fr' | 'ar';
+
+export type ThemeMode = 'light' | 'dark';
+
 export type ActiveTab = 'memo' | 'quiz' | 'explorer' | 'chapters';
+
+export type ModuleId =
+  | 'noon-meem-sakinah'
+  | 'qalqalah'
+  | 'madd'
+  | 'lam-sakinah';
 
 export type ContextType = 'noon' | 'meem';
 
 export type RuleFamily = 'izhar' | 'idgham' | 'ikhfa' | 'iqlab';
+
+export type ExtendedRuleColor =
+  | RuleFamily
+  | 'qalqalah'
+  | 'madd'
+  | 'tafkhim'
+  | 'tarqiq';
 
 export type QuizRuleId =
   | 'noon_izhar'
@@ -14,18 +31,23 @@ export type QuizRuleId =
   | 'meem_idgham_shafawi'
   | 'meem_ikhfa_shafawi';
 
+export interface LocalizedText {
+  fr: string;
+  ar: string;
+}
+
 export interface QuranicExample {
   arabic: string;
   transliteration: string;
-  translation: string;
-  surahRef: string;
+  translation: LocalizedText;
+  surahRef: LocalizedText;
 }
 
 export interface RuleTheme {
-  id: RuleFamily;
-  labelFr: string;
+  id: ExtendedRuleColor;
+  label: LocalizedText;
   labelAr: string;
-  shortSubtitle: string;
+  shortSubtitle: LocalizedText;
   text: string;
   textStrong: string;
   bgSoft: string;
@@ -39,15 +61,15 @@ export interface RuleTheme {
 
 export interface ComparativeColumnEntry {
   available: boolean;
-  ruleName: string;
+  ruleName: LocalizedText;
   arabicName: string;
-  ghunnaSummary: string;
+  ghunnaSummary: LocalizedText;
   hasGhunna: 'yes' | 'no' | 'mixed';
-  description: string;
-  lettersCountLabel: string;
+  description: LocalizedText;
+  lettersCountLabel: LocalizedText;
   letters?: string[];
   subGroups?: {
-    title: string;
+    title: LocalizedText;
     ghunna: boolean;
     letters: string[];
     mnemonic?: string;
@@ -56,35 +78,66 @@ export interface ComparativeColumnEntry {
   examples?: QuranicExample[];
   callout?: {
     kind: 'alert' | 'exception';
-    title: string;
-    body: string;
+    title: LocalizedText;
+    body: LocalizedText;
     examplesArabic?: { arabic: string; transliteration: string }[];
   };
-  unavailableText?: string;
+  unavailableText?: LocalizedText;
 }
 
 export interface ComparativeRow {
   family: RuleFamily;
   index: string;
-  titleFr: string;
+  title: LocalizedText;
   titleAr: string;
   noon: ComparativeColumnEntry;
   meem: ComparativeColumnEntry;
 }
 
+export interface GhunnaRank {
+  rank: string;
+  arabicTitle: string;
+  titleFr: string;
+  color: RuleFamily;
+  durationLabel: LocalizedText;
+  condition: LocalizedText;
+  details: LocalizedText;
+  examples: { arabic: string; transliteration: string; note: LocalizedText }[];
+}
+
+export interface ExtraModuleSection {
+  id: string;
+  index: string;
+  color: ExtendedRuleColor;
+  title: LocalizedText;
+  arabicTitle: string;
+  measureLabel: LocalizedText;
+  description: LocalizedText;
+  letters?: string[];
+  examples: QuranicExample[];
+  note?: LocalizedText;
+}
+
+export interface ExtraModuleMemo {
+  moduleId: Exclude<ModuleId, 'noon-meem-sakinah'>;
+  heading: LocalizedText;
+  intro: LocalizedText;
+  sections: ExtraModuleSection[];
+}
+
 export interface LetterRuleDetail {
   family: RuleFamily;
-  ruleName: string;
+  ruleName: LocalizedText;
   arabicName: string;
   hasGhunna: boolean;
-  ghunnaLabel: string;
-  explanation: string;
-  articulationTip: string;
+  ghunnaLabel: LocalizedText;
+  explanation: LocalizedText;
+  articulationTip: LocalizedText;
   example: QuranicExample;
   specialNote?: {
     kind: 'alert' | 'exception';
-    title: string;
-    body: string;
+    title: LocalizedText;
+    body: LocalizedText;
   };
 }
 
@@ -94,7 +147,7 @@ export interface ArabicLetterEntry {
   displayChar: string;
   nameFr: string;
   nameAr: string;
-  makhrajShort: string;
+  makhrajShort: LocalizedText;
   noon: LetterRuleDetail;
   meem: LetterRuleDetail;
 }
@@ -102,28 +155,28 @@ export interface ArabicLetterEntry {
 export interface QuizQuestion {
   id: string;
   context: ContextType;
-  sourceForm: 'Noon Sakinah (نْ)' | 'Tanween (ــًـٍـٌ)' | 'Meem Sakinah (مْ)';
+  sourceForm: LocalizedText;
   arabic: string;
   transliteration: string;
-  translation: string;
-  surahRef: string;
+  translation: LocalizedText;
+  surahRef: LocalizedText;
   targetLetter: string;
-  targetLetterName: string;
+  targetLetterName: LocalizedText;
   correctRuleId: QuizRuleId;
   correctFamily: RuleFamily;
   hasGhunna: boolean;
-  explanation: string;
-  specialNote?: string;
+  explanation: LocalizedText;
+  specialNote?: LocalizedText;
 }
 
 export interface TajwidModule {
-  id: string;
+  id: ModuleId;
   number: string;
-  title: string;
+  title: LocalizedText;
   arabicTitle: string;
-  subtitle: string;
+  subtitle: LocalizedText;
   status: 'available' | 'coming_soon';
-  summary: string;
-  topics: string[];
+  summary: LocalizedText;
+  topics: LocalizedText[];
   questionCount?: number;
 }

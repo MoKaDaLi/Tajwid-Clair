@@ -1,63 +1,85 @@
-import { ArabicLetterEntry, ComparativeRow, QuizQuestion } from '../types/tajwid';
+import {
+  ArabicLetterEntry,
+  ComparativeRow,
+  LocalizedText,
+  QuizQuestion,
+  QuranicExample,
+} from '../types/tajwid';
 
 export const COMPARATIVE_ROWS: ComparativeRow[] = [
   {
     family: 'izhar',
     index: '01',
-    titleFr: 'Izhar · Éclaircissement',
+    title: { fr: 'Izhar · Éclaircissement', ar: 'الإظهار · البيان والوضوح' },
     titleAr: 'الإظهار',
     noon: {
       available: true,
-      ruleName: 'Al-Izhar (Al-Halqi)',
+      ruleName: { fr: 'Al-Izhar (Al-Halqi)', ar: 'الإظهار الحلقي' },
       arabicName: 'الإظهار الحلقي',
-      ghunnaSummary: 'Sans ghunna prolongée',
+      ghunnaSummary: { fr: 'Sans ghunna prolongée', ar: 'بغير غنّة مطوّلة' },
       hasGhunna: 'no',
-      description:
-        'Prononciation claire, nette et distincte du Noon Sakinah ou du Tanween, sans nasillement prolongé ni pause, devant les 6 lettres de la gorge.',
-      lettersCountLabel: '6 lettres de la gorge',
+      description: {
+        fr: 'Prononciation claire, nette et distincte du Noon Sakinah ou du Tanween, sans nasillement prolongé ni pause, devant les 6 lettres de la gorge.',
+        ar: 'إخراج النون الساكنة أو التنوين من مخرجهما بوضوح وتفصيل من غير غنّة زائدة ولا سكت، إذا جاء بعدهما أحد حروف الحلق الستّة.',
+      },
+      lettersCountLabel: {
+        fr: '6 lettres de la gorge',
+        ar: '٦ أحرف حلقية',
+      },
       letters: ['ء', 'هـ', 'ع', 'ح', 'غ', 'خ'],
       examples: [
         {
           arabic: 'مِنْ خَوْفٍ',
           transliteration: 'min khawfin',
-          translation: 'contre la peur',
-          surahRef: 'Quraysh 106:4',
+          translation: { fr: 'contre la peur', ar: 'نون ساكنة تلتها خاء' },
+          surahRef: { fr: 'Quraysh 106:4', ar: 'سورة قريش (١٠٦: ٤)' },
         },
         {
           arabic: 'سَمِيعٌ عَلِيمٌ',
           transliteration: 'samî‘un ‘alîmun',
-          translation: 'Audient et Omniscient',
-          surahRef: 'Al-Baqarah 2:127',
+          translation: { fr: 'Audient et Omniscient', ar: 'تنوين تلاه حرف العين' },
+          surahRef: { fr: 'Al-Baqarah 2:127', ar: 'سورة البقرة (٢: ١٢٧)' },
         },
       ],
     },
     meem: {
       available: true,
-      ruleName: 'Al-Izhar Ash-Shafawi',
+      ruleName: { fr: 'Al-Izhar Ash-Shafawi', ar: 'الإظهار الشفوي' },
       arabicName: 'الإظهار الشفوي',
-      ghunnaSummary: 'Sans ghunna prolongée',
+      ghunnaSummary: { fr: 'Sans ghunna prolongée', ar: 'بغير غنّة مطوّلة' },
       hasGhunna: 'no',
-      description:
-        'Prononciation claire et nette du Meem Sakinah, sans ghunna prolongée, devant les 26 autres lettres de l’alphabet (toutes sauf م et ب).',
-      lettersCountLabel: '26 autres lettres (toutes sauf م et ب)',
+      description: {
+        fr: 'Prononciation claire et nette du Meem Sakinah, sans ghunna prolongée, devant les 26 autres lettres de l’alphabet (toutes sauf م et ب).',
+        ar: 'النطق بالميم الساكنة واضحةً بيّنةً من غير غنّة مطوّلة إذا أتى بعدها أي حرف من الحروف الستّة والعشرين الباقية (عدا الميم والباء).',
+      },
+      lettersCountLabel: {
+        fr: '26 autres lettres (toutes sauf م et ب)',
+        ar: '٢٦ حرفاً (جميع الحروف عدا م و ب)',
+      },
       examples: [
         {
           arabic: 'عَلَيْهِمْ غَيْرِ',
           transliteration: '‘alayhim ghayri',
-          translation: 'sur eux, non pas',
-          surahRef: 'Al-Fatihah 1:7',
+          translation: { fr: 'sur eux, non pas', ar: 'ميم ساكنة تلتها غين' },
+          surahRef: { fr: 'Al-Fatihah 1:7', ar: 'سورة الفاتحة (١: ٧)' },
         },
         {
           arabic: 'لَكُمْ دِينُكُمْ',
           transliteration: 'lakum dînukum',
-          translation: 'à vous votre religion',
-          surahRef: 'Al-Kafirun 109:6',
+          translation: { fr: 'à vous votre religion', ar: 'ميم ساكنة تلتها دال' },
+          surahRef: { fr: 'Al-Kafirun 109:6', ar: 'سورة الكافرون (١٠٩: ٦)' },
         },
       ],
       callout: {
         kind: 'alert',
-        title: 'Point de vigilance : devant و (Waw) et ف (Fa)',
-        body: 'En raison de la proximité des points d’articulation labiaux, il faut veiller à bien fermer les lèvres sur le مْ devant و et ف afin de ne jamais le dissimuler (éviter un faux Ikhfa).',
+        title: {
+          fr: 'Point de vigilance : devant و (Waw) et ف (Fa)',
+          ar: 'تنبيه شديد : عند حرفَي الواو (و) والفاء (ف)',
+        },
+        body: {
+          fr: 'En raison de la proximité des points d’articulation labiaux, il faut veiller à bien fermer les lèvres sur le مْ devant و et ف afin de ne jamais le dissimuler (éviter un faux Ikhfa).',
+          ar: 'لقرب مخرج الميم من الفاء واتّحاده مع الواو في الشفتين، يجب الحذر الشديد وإطباق الشفتين جيداً على الميم الساكنة كي لا تَنزلق إلى الإخفاء : « وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي ».',
+        },
         examplesArabic: [
           { arabic: 'عَلَيْهِمْ وَلَا', transliteration: '‘alayhim wa lâ' },
           { arabic: 'هُمْ فِيهَا', transliteration: 'hum fîhâ' },
@@ -68,46 +90,69 @@ export const COMPARATIVE_ROWS: ComparativeRow[] = [
   {
     family: 'idgham',
     index: '02',
-    titleFr: 'Idgham · Fusion',
+    title: { fr: 'Idgham · Fusion', ar: 'الإدغام · الدمج والتداخل' },
     titleAr: 'الإدغام',
     noon: {
       available: true,
-      ruleName: 'Al-Idgham',
+      ruleName: { fr: 'Al-Idgham', ar: 'الإدغام' },
       arabicName: 'الإدغام',
-      ghunnaSummary: 'Avec ghunna (ي ن م و) · Sans ghunna (ل ر)',
+      ghunnaSummary: {
+        fr: 'Avec ghunna (ي ن م و) · Sans ghunna (ل ر)',
+        ar: 'بغنّة حركتين (ي ن م و) · وبغير غنّة (ل ر)',
+      },
       hasGhunna: 'mixed',
-      description:
-        'Fusion du Noon Sakinah ou du Tanween dans la lettre suivante parmi les 6 lettres réunies dans le mot يَرْمَلُون (ي ر م ل و ن).',
-      lettersCountLabel: '6 lettres : يَرْمَلُون',
+      description: {
+        fr: 'Fusion du Noon Sakinah ou du Tanween dans la lettre suivante parmi les 6 lettres réunies dans le mot يَرْمَلُون (ي ر م ل و ن).',
+        ar: 'إدخال النون الساكنة أو التنوين في الحرف المتحرّك بعدهما بحيث يصيران حرفاً واحداً مشدّداً، وذلك عند الحروف الستّة المجموعة في « يَرْمَلُون ».',
+      },
+      lettersCountLabel: {
+        fr: '6 lettres : يَرْمَلُون',
+        ar: '٦ أحرف : يَرْمَلُون',
+      },
       subGroups: [
         {
-          title: 'Avec ghunna (2 temps) — Idgham bi-ghunna',
+          title: {
+            fr: 'Avec ghunna (2 temps) — Idgham bi-ghunna',
+            ar: 'إدغام بغنّة (حركتان) — حروف « يَنْمُو »',
+          },
           ghunna: true,
           letters: ['ي', 'ن', 'م', 'و'],
           mnemonic: 'يَنْمُو',
           example: {
             arabic: 'فَمَن يَعْمَلْ',
             transliteration: 'faman ya‘mal',
-            translation: 'quiconque fait',
-            surahRef: 'Az-Zalzalah 99:7',
+            translation: { fr: 'quiconque fait', ar: 'إدغام النون في الياء بغنّة' },
+            surahRef: { fr: 'Az-Zalzalah 99:7', ar: 'سورة الزلزلة (٩٩: ٧)' },
           },
         },
         {
-          title: 'Sans ghunna — Idgham bila-ghunna',
+          title: {
+            fr: 'Sans ghunna — Idgham bila-ghunna',
+            ar: 'إدغام بغير غنّة (كامل) — اللام والراء',
+          },
           ghunna: false,
           letters: ['ل', 'ر'],
           example: {
             arabic: 'مِن رَّبِّكَ',
             transliteration: 'mir-rabbika',
-            translation: 'de la part de ton Seigneur',
-            surahRef: 'Al-Kahf 18:27',
+            translation: {
+              fr: 'de la part de ton Seigneur',
+              ar: 'إدغام النون في الراء بغير غنّة',
+            },
+            surahRef: { fr: 'Al-Kahf 18:27', ar: 'سورة الكهف (١٨: ٢٧)' },
           },
         },
       ],
       callout: {
         kind: 'exception',
-        title: 'Exception : Al-Izhar Mutlaq (الإظهار المطلق)',
-        body: 'Lorsque le Noon Sakinah et la lettre d’Idgham (ي ou و) se trouvent dans le même mot, on ne fusionne pas : on prononce le Noon clairement et sans ghunna. Il n’existe que 4 mots dans tout le Coran :',
+        title: {
+          fr: 'Exception : Al-Izhar Mutlaq (الإظهار المطلق)',
+          ar: 'الاستثناء : الإظهار المطلق (في كلمة واحدة)',
+        },
+        body: {
+          fr: 'Lorsque le Noon Sakinah et la lettre d’Idgham (ي ou و) se trouvent dans le même mot, on ne fusionne pas : on prononce le Noon clairement et sans ghunna. Il n’existe que 4 mots dans tout le Coran :',
+          ar: 'إذا اجتمعت النون الساكنة مع الياء أو الواو في كلمة واحدة، يمتنع الإدغام وجوباً وتُظهر النون بغير غنّة محافظةً على بنية الكلمة. ولا يوجد في القرآن الكريم كلّه سوى أربع كلمات :',
+        },
         examplesArabic: [
           { arabic: 'الدُّنْيَا', transliteration: 'ad-dunyâ' },
           { arabic: 'بُنْيَانٌ', transliteration: 'bunyânun' },
@@ -118,26 +163,28 @@ export const COMPARATIVE_ROWS: ComparativeRow[] = [
     },
     meem: {
       available: true,
-      ruleName: 'Al-Idgham Ash-Shafawi',
+      ruleName: { fr: 'Al-Idgham Ash-Shafawi', ar: 'الإدغام الشفوي (المثلين الصغير)' },
       arabicName: 'الإدغام الشفوي (المثلين الصغير)',
-      ghunnaSummary: 'Avec ghunna (2 temps)',
+      ghunnaSummary: { fr: 'Avec ghunna (2 temps)', ar: 'بغنّة كاملة (حركتان)' },
       hasGhunna: 'yes',
-      description:
-        'Fusion complète du Meem Sakinah lorsqu’il est suivi d’un autre م (Mim) voyellé : les deux lettres se fondent en un seul Mim doublé avec shaddah (مْ + م ← مّ) accompagné d’une ghunna de 2 temps.',
-      lettersCountLabel: '1 lettre : م (Mim)',
+      description: {
+        fr: 'Fusion complète du Meem Sakinah lorsqu’il est suivi d’un autre م (Mim) voyellé : les deux lettres se fondent en un seul Mim doublé avec shaddah (مْ + م ← مّ) accompagné d’une ghunna de 2 temps.',
+        ar: 'إدغام الميم الساكنة في ميم متحرّكة تليها بحيث يصيران ميماً واحدة مشدّدة (مْ + م ← مّ) مع غنّة أكمل ما تكون بمقدار حركتين.',
+      },
+      lettersCountLabel: { fr: '1 lettre : م (Mim)', ar: 'حرف واحد : الميم (م)' },
       letters: ['م'],
       examples: [
         {
           arabic: 'لَهُم مَّغْفِرَةٌ',
           transliteration: 'lahum-maghfiratun',
-          translation: 'ils auront un pardon',
-          surahRef: 'Al-Ma’idah 5:9',
+          translation: { fr: 'ils auront un pardon', ar: 'إدغام الميم في مثلها بغنّة' },
+          surahRef: { fr: 'Al-Ma’idah 5:9', ar: 'سورة المائدة (٥: ٩)' },
         },
         {
           arabic: 'لَكُم مَّا',
           transliteration: 'lakum-mâ',
-          translation: 'pour vous ce qui',
-          surahRef: 'Al-Baqarah 2:29',
+          translation: { fr: 'pour vous ce qui', ar: 'إدغام الميم الساكنة في الميم' },
+          surahRef: { fr: 'Al-Baqarah 2:29', ar: 'سورة البقرة (٢: ٢٩)' },
         },
       ],
     },
@@ -145,55 +192,84 @@ export const COMPARATIVE_ROWS: ComparativeRow[] = [
   {
     family: 'ikhfa',
     index: '03',
-    titleFr: 'Ikhfa · Dissimulation',
+    title: { fr: 'Ikhfa · Dissimulation', ar: 'الإخفاء · الستر والغُنّة' },
     titleAr: 'الإخفاء',
     noon: {
       available: true,
-      ruleName: 'Al-Ikhfa (Al-Haqiqi)',
+      ruleName: { fr: 'Al-Ikhfa (Al-Haqiqi)', ar: 'الإخفاء الحقيقي' },
       arabicName: 'الإخفاء الحقيقي',
-      ghunnaSummary: 'Avec ghunna (2 temps)',
+      ghunnaSummary: { fr: 'Avec ghunna (2 temps)', ar: 'بغنّة كاملة (حركتان)' },
       hasGhunna: 'yes',
-      description:
-        'Prononciation intermédiaire entre l’Izhar et l’Idgham, accompagnée d’une ghunna de 2 temps devant les 15 lettres restantes. La langue se place en position de la lettre suivante sans toucher le point d’articulation du Noon.',
-      lettersCountLabel: '15 lettres restantes',
-      letters: ['ت', 'ث', 'ج', 'د', 'ذ', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ف', 'ق', 'ك'],
+      description: {
+        fr: 'Prononciation intermédiaire entre l’Izhar et l’Idgham, accompagnée d’une ghunna de 2 temps devant les 15 lettres restantes. La langue se place en position de la lettre suivante sans toucher le point d’articulation du Noon.',
+        ar: 'النطق بالنون الساكنة أو التنوين بحالة متوسّطة بين الإظهار والإدغام، عاريةً عن التشديد، مع بقاء الغنّة بمقدار حركتين عند الحروف الخمسة عشر الباقية.',
+      },
+      lettersCountLabel: { fr: '15 lettres restantes', ar: '١٥ حرفاً متبقياً' },
+      letters: [
+        'ت',
+        'ث',
+        'ج',
+        'د',
+        'ذ',
+        'ز',
+        'س',
+        'ش',
+        'ص',
+        'ض',
+        'ط',
+        'ظ',
+        'ف',
+        'ق',
+        'ك',
+      ],
       examples: [
         {
           arabic: 'مِن تَحْتِهَا',
           transliteration: 'min tahtihâ',
-          translation: 'sous lesquels',
-          surahRef: 'Al-Baqarah 2:25',
+          translation: { fr: 'sous lesquels', ar: 'إخفاء النون عند التاء بغنّة مرقّقة' },
+          surahRef: { fr: 'Al-Baqarah 2:25', ar: 'سورة البقرة (٢: ٢٥)' },
         },
         {
           arabic: 'أَنزَلْنَاهُ',
           transliteration: 'anzalnâhu',
-          translation: 'Nous l’avons fait descendre',
-          surahRef: 'Al-Qadr 97:1',
+          translation: {
+            fr: 'Nous l’avons fait descendre',
+            ar: 'إخفاء النون عند الزاي في كلمة واحدة',
+          },
+          surahRef: { fr: 'Al-Qadr 97:1', ar: 'سورة القدر (٩٧: ١)' },
         },
       ],
     },
     meem: {
       available: true,
-      ruleName: 'Al-Ikhfa Ash-Shafawi',
+      ruleName: { fr: 'Al-Ikhfa Ash-Shafawi', ar: 'الإخفاء الشفوي' },
       arabicName: 'الإخفاء الشفوي',
-      ghunnaSummary: 'Avec ghunna (2 temps)',
+      ghunnaSummary: { fr: 'Avec ghunna (2 temps)', ar: 'بغنّة كاملة (حركتان)' },
       hasGhunna: 'yes',
-      description:
-        'Dissimulation labiale du Meem Sakinah avec une ghunna de 2 temps devant la lettre ب (Ba) uniquement. Les lèvres se rejoignent légèrement sans pression excessive pendant la nasalisation.',
-      lettersCountLabel: '1 lettre : ب (Ba)',
+      description: {
+        fr: 'Dissimulation labiale du Meem Sakinah avec une ghunna de 2 temps devant la lettre ب (Ba) uniquement. Les lèvres se rejoignent légèrement sans pression excessive pendant la nasalisation.',
+        ar: 'إخفاء الميم الساكنة مع غنّة بمقدار حركتين إذا جاء بعدها حرف الباء (ب) فقط، مع تلامس لطيف للشفتين دون كزّ أو ضغط شديد.',
+      },
+      lettersCountLabel: { fr: '1 lettre : ب (Ba)', ar: 'حرف واحد : الباء (ب)' },
       letters: ['ب'],
       examples: [
         {
           arabic: 'تَرْمِيهِم بِحِجَارَةٍ',
           transliteration: 'tarmîhim-bihijâratin',
-          translation: 'leur lançant des pierres',
-          surahRef: 'Al-Fil 105:4',
+          translation: {
+            fr: 'leur lançant des pierres',
+            ar: 'إخفاء الميم الساكنة عند الباء بغنّة',
+          },
+          surahRef: { fr: 'Al-Fil 105:4', ar: 'سورة الفيل (١٠٥: ٤)' },
         },
         {
           arabic: 'وَمَا هُم بِمُؤْمِنِينَ',
           transliteration: 'wa mâ hum-bimu’minîn',
-          translation: 'mais ils ne sont pas croyants',
-          surahRef: 'Al-Baqarah 2:8',
+          translation: {
+            fr: 'mais ils ne sont pas croyants',
+            ar: 'إخفاء الميم الساكنة عند الباء بغنّة',
+          },
+          surahRef: { fr: 'Al-Baqarah 2:8', ar: 'سورة البقرة (٢: ٨)' },
         },
       ],
     },
@@ -201,103 +277,144 @@ export const COMPARATIVE_ROWS: ComparativeRow[] = [
   {
     family: 'iqlab',
     index: '04',
-    titleFr: 'Iqlab · Transformation',
+    title: { fr: 'Iqlab · Transformation', ar: 'الإقلاب · قلب النون ميماً' },
     titleAr: 'الإقلاب',
     noon: {
       available: true,
-      ruleName: 'Al-Iqlab',
+      ruleName: { fr: 'Al-Iqlab', ar: 'الإقلاب' },
       arabicName: 'الإقلاب',
-      ghunnaSummary: 'Avec ghunna (2 temps)',
+      ghunnaSummary: { fr: 'Avec ghunna (2 temps)', ar: 'بغنّة كاملة (حركتان)' },
       hasGhunna: 'yes',
-      description:
-        'Transformation du Noon Sakinah ou du Tanween en un Mim léger dissimulé avec une ghunna de 2 temps lorsqu’il est suivi de la lettre ب (Ba). Dans le Mushaf, un petit « مـ » au-dessus du Noon signale cette règle.',
-      lettersCountLabel: '1 lettre : ب (Ba)',
+      description: {
+        fr: 'Transformation du Noon Sakinah ou du Tanween en un Mim léger dissimulé avec une ghunna de 2 temps lorsqu’il est suivi de la lettre ب (Ba). Dans le Mushaf, un petit « مـ » au-dessus du Noon signale cette règle.',
+        ar: 'قلب النون الساكنة أو التنوين ميماً مخفاةً مع غنّة بمقدار حركتين إذا جاء بعدهما حرف الباء (ب) فقط، ويُشار إليه في المصحف بميم صغيرة (مـ) فوق النون.',
+      },
+      lettersCountLabel: { fr: '1 lettre : ب (Ba)', ar: 'حرف واحد : الباء (ب)' },
       letters: ['ب'],
       examples: [
         {
           arabic: 'مِن بَعْدِ',
           transliteration: 'mim-ba‘di',
-          translation: 'après',
-          surahRef: 'Al-Baqarah 2:27',
+          translation: { fr: 'après', ar: 'قلب النون الساكنة ميماً مخفاة عند الباء' },
+          surahRef: { fr: 'Al-Baqarah 2:27', ar: 'سورة البقرة (٢: ٢٧)' },
         },
         {
           arabic: 'سَمِيعٌ بَصِيرٌ',
           transliteration: 'samî‘um-basîrun',
-          translation: 'Audient et Clairvoyant',
-          surahRef: 'Al-Hajj 22:75',
+          translation: {
+            fr: 'Audient et Clairvoyant',
+            ar: 'قلب التنوين ميماً مخفاة عند الباء',
+          },
+          surahRef: { fr: 'Al-Hajj 22:75', ar: 'سورة الحج (٢٢: ٧٥)' },
         },
       ],
     },
     meem: {
       available: false,
-      ruleName: 'Aucune règle équivalente',
+      ruleName: { fr: 'Aucune règle équivalente', ar: 'لا يوجد حكم مقابل' },
       arabicName: '',
-      ghunnaSummary: 'Non applicable',
+      ghunnaSummary: { fr: 'Non applicable', ar: 'غير منطبق' },
       hasGhunna: 'no',
-      description: '',
-      lettersCountLabel: '',
-      unavailableText:
-        'Le Meem Sakinah (مْ) porte déjà une articulation labiale : il ne se transforme pas en une autre lettre. Devant ب, il suit l’Ikhfa Ash-Shafawi.',
+      description: { fr: '', ar: '' },
+      lettersCountLabel: { fr: '', ar: '' },
+      unavailableText: {
+        fr: 'Le Meem Sakinah (مْ) porte déjà une articulation labiale : il ne se transforme pas en une autre lettre. Devant ب, il suit l’Ikhfa Ash-Shafawi.',
+        ar: 'الميم الساكنة (مْ) حرف شفوي بالأصل فلا تنقلب إلى حرف آخر؛ وعند التقائها بحرف الباء يُطبّق حكم الإخفاء الشفوي مباشرة.',
+      },
     },
   },
 ];
 
-// Helper builders for consistent, rich letter explanations
+// Bilingual helper builders for the 28 Arabic letters
 const meemIzharBase = (
-  letterLabel: string,
-  example: { arabic: string; transliteration: string; translation: string; surahRef: string },
+  letterFr: string,
+  letterAr: string,
+  example: QuranicExample,
   isAlert = false
 ) => ({
   family: 'izhar' as const,
-  ruleName: 'Al-Izhar Ash-Shafawi',
+  ruleName: { fr: 'Al-Izhar Ash-Shafawi', ar: 'الإظهار الشفوي' },
   arabicName: 'الإظهار الشفوي',
   hasGhunna: false,
-  ghunnaLabel: 'Sans ghunna prolongée',
-  explanation: `La lettre ${letterLabel} fait partie des 26 lettres de l’Izhar Ash-Shafawi (toutes les lettres sauf م et ب). Le Meem Sakinah se prononce donc clairement et sans nasillement prolongé.`,
+  ghunnaLabel: { fr: 'Sans ghunna prolongée', ar: 'بغير غنّة مطوّلة' },
+  explanation: {
+    fr: `La lettre ${letterFr} fait partie des 26 lettres de l’Izhar Ash-Shafawi (toutes les lettres sauf م et ب). Le Meem Sakinah se prononce donc clairement et sans nasillement prolongé.`,
+    ar: `حرف ${letterAr} من الحروف الستّة والعشرين الخاصّة بالإظهار الشفوي (كل الحروف عدا الميم والباء)، فتُنطق الميم الساكنة واضحةً من غير غنّة مطوّلة.`,
+  },
   articulationTip: isAlert
-    ? `Attention particulière : fermez nettement les lèvres sur le مْ avant de passer au ${letterLabel} afin d’éviter toute dissimulation involontaire.`
-    : `Fermez naturellement les lèvres pour articuler un مْ net, puis enchaînez directement avec le ${letterLabel} sans retenir le son dans le nez.`,
+    ? {
+        fr: `Attention particulière : fermez nettement les lèvres sur le مْ avant de passer au ${letterFr} afin d’éviter toute dissimulation involontaire.`,
+        ar: `تنبيه مهم : أطبق الشفتين بإحكام ووضوح على الميم الساكنة قبل النطق بحرف ${letterAr} حتى لا تَنقلب إلى إخفاء غير مقصود.`,
+      }
+    : {
+        fr: `Fermez naturellement les lèvres pour articuler un مْ net, puis enchaînez directement avec le ${letterFr} sans retenir le son dans le nez.`,
+        ar: `أطبق الشفتين برفق لإظهار الميم الساكنة صافيةً، ثم انتقل مباشرةً إلى حرف ${letterAr} دون إطالة الصوت في الخيشوم.`,
+      },
   example,
   ...(isAlert
     ? {
         specialNote: {
           kind: 'alert' as const,
-          title: 'Vigilance labiale (و et ف)',
-          body: `La lettre ${letterLabel} partage une zone d’articulation très proche des lèvres avec le Meem. Veillez à bien marquer la fermeture des lèvres pour que l’Izhar reste parfaitement clair.`,
+          title: {
+            fr: 'Vigilance labiale (و et ف)',
+            ar: 'تحذير شفوي خاص (الواو والفاء)',
+          },
+          body: {
+            fr: `La lettre ${letterFr} partage une zone d’articulation très proche des lèvres avec le Meem. Veillez à bien marquer la fermeture des lèvres pour que l’Izhar reste parfaitement clair.`,
+            ar: `يشترك حرف ${letterAr} أو يقترب كثيراً من مخرج الميم في الشفتين؛ لذا يجب الاعتناء الشديد بإظهار الميم الساكنة كاملةً قبله.`,
+          },
         },
       }
     : {}),
 });
 
 const noonIzharBase = (
-  letterLabel: string,
-  throatPart: string,
-  example: { arabic: string; transliteration: string; translation: string; surahRef: string }
+  letterFr: string,
+  letterAr: string,
+  throatFr: string,
+  throatAr: string,
+  example: QuranicExample
 ) => ({
   family: 'izhar' as const,
-  ruleName: 'Al-Izhar (Al-Halqi)',
+  ruleName: { fr: 'Al-Izhar (Al-Halqi)', ar: 'الإظهار الحلقي' },
   arabicName: 'الإظهار الحلقي',
   hasGhunna: false,
-  ghunnaLabel: 'Sans ghunna prolongée',
-  explanation: `La lettre ${letterLabel} appartient aux 6 lettres de la gorge (${throatPart}). Le Noon Sakinah ou le Tanween se prononce donc clairement et nettement, sans allonger la ghunna.`,
-  articulationTip: `Touchez brièvement la racine des incisives supérieures avec la pointe de la langue pour prononcer un « n » clair, puis enchaînez sans pause sur ${letterLabel}.`,
+  ghunnaLabel: { fr: 'Sans ghunna prolongée', ar: 'بغير غنّة مطوّلة' },
+  explanation: {
+    fr: `La lettre ${letterFr} appartient aux 6 lettres de la gorge (${throatFr}). Le Noon Sakinah ou le Tanween se prononce donc clairement et nettement, sans allonger la ghunna.`,
+    ar: `حرف ${letterAr} أحد حروف الحلق الستّة (${throatAr})، لذا تُظهر النون الساكنة أو التنوين نطقاً واضحاً من غير غنّة مطوّلة ولا سكت.`,
+  },
+  articulationTip: {
+    fr: `Touchez brièvement la racine des incisives supérieures avec la pointe de la langue pour prononcer un « n » clair, puis enchaînez sans pause sur ${letterFr}.`,
+    ar: `قرّب طرف اللسان إلى أصول الثنايا العليا لإخراج نون صافية، ثم انتقل فوراً إلى ${letterAr} دون توقّف أو تطويل.`,
+  },
   example,
 });
 
 const noonIkhfaBase = (
-  letterLabel: string,
+  letterFr: string,
+  letterAr: string,
   heavy: boolean,
-  example: { arabic: string; transliteration: string; translation: string; surahRef: string }
+  example: QuranicExample
 ) => ({
   family: 'ikhfa' as const,
-  ruleName: 'Al-Ikhfa (Al-Haqiqi)',
+  ruleName: { fr: 'Al-Ikhfa (Al-Haqiqi)', ar: 'الإخفاء الحقيقي' },
   arabicName: 'الإخفاء الحقيقي',
   hasGhunna: true,
-  ghunnaLabel: 'Ghunna de 2 temps',
-  explanation: `La lettre ${letterLabel} fait partie des 15 lettres d’Al-Ikhfa. On dissimule le son du Noon Sakinah ou du Tanween avec une ghunna de 2 temps en préparant la bouche pour ${letterLabel}.`,
+  ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+  explanation: {
+    fr: `La lettre ${letterFr} fait partie des 15 lettres d’Al-Ikhfa. On dissimule le son du Noon Sakinah ou du Tanween avec une ghunna de 2 temps en préparant la bouche pour ${letterFr}.`,
+    ar: `حرف ${letterAr} من الحروف الخمسة عشر الخاصّة بالإخفاء الحقيقي؛ فتُخفى النون الساكنة أو التنوين مع غنّة بمقدار حركتين وتهيئة الفم لمخرج ${letterAr}.`,
+  },
   articulationTip: heavy
-    ? `Lettre emphatique (Tafkhim) : la ghunna de 2 temps adopte une résonance pleine et grave, la langue se préparant déjà à prononcer ${letterLabel}.`
-    : `Lettre fine (Tarqiq) : la ghunna de 2 temps reste légère et douce, sans que la pointe de la langue ne colle au palais sur le Noon.`,
+    ? {
+        fr: `Lettre emphatique (Tafkhim) : la ghunna de 2 temps adopte une résonance pleine et grave, la langue se préparant déjà à prononcer ${letterFr}.`,
+        ar: `حرف استعلاء (مفخّم) : تُفخّم غنّة الإخفاء بمقدار حركتين مع ارتفاع أقصى اللسان استعداداً للنطق بحرف ${letterAr}.`,
+      }
+    : {
+        fr: `Lettre fine (Tarqiq) : la ghunna de 2 temps reste légère et douce, sans que la pointe de la langue ne colle au palais sur le Noon.`,
+        ar: `حرف استفال (مرقّق) : تُرقّق غنّة الإخفاء بمقدار حركتين دون إلصاق طرف اللسان في مخرج النون.`,
+      },
   example,
 });
 
@@ -308,18 +425,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ء / أ',
     nameFr: 'Hamza (Alif)',
     nameAr: 'همزة',
-    makhrajShort: 'Fond de la gorge',
-    noon: noonIzharBase('ء (Hamza)', 'fond de la gorge', {
+    makhrajShort: { fr: 'Fond de la gorge', ar: 'أقصى الحلق' },
+    noon: noonIzharBase('ء (Hamza)', 'الهمزة (ء)', 'fond de la gorge', 'أقصى الحلق', {
       arabic: 'مَنْ آمَنَ',
       transliteration: 'man âmana',
-      translation: 'quiconque croit',
-      surahRef: 'Al-Baqarah 2:62',
+      translation: { fr: 'quiconque croit', ar: 'إظهار النون الساكنة عند الهمزة' },
+      surahRef: { fr: 'Al-Baqarah 2:62', ar: 'سورة البقرة (٢: ٦٢)' },
     }),
-    meem: meemIzharBase('ء (Hamza)', {
+    meem: meemIzharBase('ء (Hamza)', 'الهمزة (ء)', {
       arabic: 'عَلَيْهِمْ أَأَنذَرْتَهُمْ',
       transliteration: '‘alayhim a’andhartahum',
-      translation: 'pour eux que tu les avertisses',
-      surahRef: 'Al-Baqarah 2:6',
+      translation: {
+        fr: 'pour eux que tu les avertisses',
+        ar: 'إظهار الميم الساكنة عند الهمزة',
+      },
+      surahRef: { fr: 'Al-Baqarah 2:6', ar: 'سورة البقرة (٢: ٦)' },
     }),
   },
   {
@@ -328,39 +448,50 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ب',
     nameFr: 'Ba',
     nameAr: 'باء',
-    makhrajShort: 'Les deux lèvres',
+    makhrajShort: { fr: 'Les deux lèvres', ar: 'الشفتان' },
     noon: {
       family: 'iqlab',
-      ruleName: 'Al-Iqlab',
+      ruleName: { fr: 'Al-Iqlab', ar: 'الإقلاب' },
       arabicName: 'الإقلاب',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'Devant la lettre ب (Ba), unique lettre d’Al-Iqlab, le Noon Sakinah ou le Tanween se transforme en un Mim léger dissimulé accompagné d’une ghunna de 2 temps.',
-      articulationTip:
-        'Rapprochez légèrement les lèvres sans les serrer fortement pour faire résonner un « m » nasal pendant 2 temps, puis relâchez sur le ب.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'Devant la lettre ب (Ba), unique lettre d’Al-Iqlab, le Noon Sakinah ou le Tanween se transforme en un Mim léger dissimulé accompagné d’une ghunna de 2 temps.',
+        ar: 'الباء (ب) هي الحرف الوحيد لحكم الإقلاب؛ حيث تنقلب النون الساكنة أو التنوين ميماً مخفاةً مع غنّة بمقدار حركتين.',
+      },
+      articulationTip: {
+        fr: 'Rapprochez légèrement les lèvres sans les serrer fortement pour faire résonner un « m » nasal pendant 2 temps, puis relâchez sur le ب.',
+        ar: 'تُلامس الشفتان برفق من غير كزّ شديد لإخراج غنّة الميم المقلوبة حركتين، ثم يُنطق بالباء واضحةً.',
+      },
       example: {
         arabic: 'مِن بَعْدِ',
         transliteration: 'mim-ba‘di',
-        translation: 'après',
-        surahRef: 'Al-Baqarah 2:27',
+        translation: { fr: 'après', ar: 'قلب النون ميماً مخفاة عند الباء' },
+        surahRef: { fr: 'Al-Baqarah 2:27', ar: 'سورة البقرة (٢: ٢٧)' },
       },
     },
     meem: {
       family: 'ikhfa',
-      ruleName: 'Al-Ikhfa Ash-Shafawi',
+      ruleName: { fr: 'Al-Ikhfa Ash-Shafawi', ar: 'الإخفاء الشفوي' },
       arabicName: 'الإخفاء الشفوي',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'Devant la lettre ب (Ba), unique lettre de l’Ikhfa Ash-Shafawi, le Meem Sakinah est dissimulé labialement avec une ghunna de 2 temps.',
-      articulationTip:
-        'Maintenez un contact très doux entre les lèvres pendant les 2 temps de ghunna avant d’articuler clairement le ب.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'Devant la lettre ب (Ba), unique lettre de l’Ikhfa Ash-Shafawi, le Meem Sakinah est dissimulé labialement avec une ghunna de 2 temps.',
+        ar: 'الباء (ب) هي الحرف الوحيد للإخفاء الشفوي؛ فتُخفى الميم الساكنة عندها مع غنّة بمقدار حركتين.',
+      },
+      articulationTip: {
+        fr: 'Maintenez un contact très doux entre les lèvres pendant les 2 temps de ghunna avant d’articuler clairement le ب.',
+        ar: 'تُطبق الشفتان برفق ولطف أثناء أداء الغنّة حركتين، ثم يُنطق بحرف الباء صافياً.',
+      },
       example: {
         arabic: 'تَرْمِيهِم بِحِجَارَةٍ',
         transliteration: 'tarmîhim-bihijâratin',
-        translation: 'leur lançant des pierres',
-        surahRef: 'Al-Fil 105:4',
+        translation: {
+          fr: 'leur lançant des pierres',
+          ar: 'إخفاء الميم الساكنة عند الباء بغنّة',
+        },
+        surahRef: { fr: 'Al-Fil 105:4', ar: 'سورة الفيل (١٠٥: ٤)' },
       },
     },
   },
@@ -370,18 +501,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ت',
     nameFr: 'Ta',
     nameAr: 'تاء',
-    makhrajShort: 'Pointe de la langue',
-    noon: noonIkhfaBase('ت (Ta)', false, {
+    makhrajShort: { fr: 'Pointe de la langue', ar: 'طرف اللسان مع أصول الثنايا' },
+    noon: noonIkhfaBase('ت (Ta)', 'التاء (ت)', false, {
       arabic: 'مِن تَحْتِهَا',
       transliteration: 'min tahtihâ',
-      translation: 'sous lesquels',
-      surahRef: 'Al-Baqarah 2:25',
+      translation: { fr: 'sous lesquels', ar: 'إخفاء النون عند التاء' },
+      surahRef: { fr: 'Al-Baqarah 2:25', ar: 'سورة البقرة (٢: ٢٥)' },
     }),
-    meem: meemIzharBase('ت (Ta)', {
+    meem: meemIzharBase('ت (Ta)', 'التاء (ت)', {
       arabic: 'أَلَمْ تَرَ',
       transliteration: 'alam tara',
-      translation: 'n’as-tu pas vu',
-      surahRef: 'Al-Fil 105:1',
+      translation: { fr: 'n’as-tu pas vu', ar: 'إظهار الميم الساكنة عند التاء' },
+      surahRef: { fr: 'Al-Fil 105:1', ar: 'سورة الفيل (١٠٥: ١)' },
     }),
   },
   {
@@ -390,18 +521,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ث',
     nameFr: 'Tha',
     nameAr: 'ثاء',
-    makhrajShort: 'Bout de la langue / dents',
-    noon: noonIkhfaBase('ث (Tha)', false, {
+    makhrajShort: { fr: 'Bout de la langue / dents', ar: 'طرف اللسان مع أطراف الثنايا' },
+    noon: noonIkhfaBase('ث (Tha)', 'الثاء (ث)', false, {
       arabic: 'مِن ثَمَرَةٍ',
       transliteration: 'min thamaratin',
-      translation: 'd’un fruit',
-      surahRef: 'Al-Baqarah 2:25',
+      translation: { fr: 'd’un fruit', ar: 'إخفاء النون عند الثاء' },
+      surahRef: { fr: 'Al-Baqarah 2:25', ar: 'سورة البقرة (٢: ٢٥)' },
     }),
-    meem: meemIzharBase('ث (Tha)', {
+    meem: meemIzharBase('ث (Tha)', 'الثاء (ث)', {
       arabic: 'أَمْثَالُكُمْ',
       transliteration: 'amthâlukum',
-      translation: 'des communautés semblables à vous',
-      surahRef: 'Al-An‘am 6:38',
+      translation: {
+        fr: 'des communautés semblables à vous',
+        ar: 'إظهار الميم الساكنة عند الثاء',
+      },
+      surahRef: { fr: 'Al-An‘am 6:38', ar: 'سورة الأنعام (٦: ٣٨)' },
     }),
   },
   {
@@ -410,18 +544,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ج',
     nameFr: 'Jim',
     nameAr: 'جيم',
-    makhrajShort: 'Milieu de la langue',
-    noon: noonIkhfaBase('ج (Jim)', false, {
+    makhrajShort: { fr: 'Milieu de la langue', ar: 'وسط اللسان' },
+    noon: noonIkhfaBase('ج (Jim)', 'الجيم (ج)', false, {
       arabic: 'مِن جُوعٍ',
       transliteration: 'min jû‘in',
-      translation: 'contre la faim',
-      surahRef: 'Quraysh 106:4',
+      translation: { fr: 'contre la faim', ar: 'إخفاء النون عند الجيم' },
+      surahRef: { fr: 'Quraysh 106:4', ar: 'سورة قريش (١٠٦: ٤)' },
     }),
-    meem: meemIzharBase('ج (Jim)', {
+    meem: meemIzharBase('ج (Jim)', 'الجيم (ج)', {
       arabic: 'لَهُمْ جَنَّاتٌ',
       transliteration: 'lahum jannâtun',
-      translation: 'ils auront des jardins',
-      surahRef: 'Al-Buruj 85:11',
+      translation: { fr: 'ils auront des jardins', ar: 'إظهار الميم عند الجيم' },
+      surahRef: { fr: 'Al-Buruj 85:11', ar: 'سورة البروج (٨٥: ١١)' },
     }),
   },
   {
@@ -430,18 +564,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ح',
     nameFr: 'Ha (gorge)',
     nameAr: 'حاء',
-    makhrajShort: 'Milieu de la gorge',
-    noon: noonIzharBase('ح (Ha)', 'milieu de la gorge', {
+    makhrajShort: { fr: 'Milieu de la gorge', ar: 'وسط الحلق' },
+    noon: noonIzharBase('ح (Ha)', 'الحاء (ح)', 'milieu de la gorge', 'وسط الحلق', {
       arabic: 'مِنْ حَكِيمٍ',
       transliteration: 'min hakîmin',
-      translation: 'd’un Sage',
-      surahRef: 'Fussilat 41:42',
+      translation: { fr: 'd’un Sage', ar: 'إظهار النون عند الحاء' },
+      surahRef: { fr: 'Fussilat 41:42', ar: 'سورة فصّلت (٤١: ٤٢)' },
     }),
-    meem: meemIzharBase('ح (Ha)', {
+    meem: meemIzharBase('ح (Ha)', 'الحاء (ح)', {
       arabic: 'عَلَيْهِمْ حَافِظِينَ',
       transliteration: '‘alayhim hâfizîn',
-      translation: 'comme gardiens sur eux',
-      surahRef: 'Al-Mutaffifin 83:33',
+      translation: { fr: 'comme gardiens sur eux', ar: 'إظهار الميم عند الحاء' },
+      surahRef: { fr: 'Al-Mutaffifin 83:33', ar: 'سورة المطفّفين (٨٣: ٣٣)' },
     }),
   },
   {
@@ -450,18 +584,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'خ',
     nameFr: 'Kha',
     nameAr: 'خاء',
-    makhrajShort: 'Haut de la gorge',
-    noon: noonIzharBase('خ (Kha)', 'haut de la gorge', {
+    makhrajShort: { fr: 'Haut de la gorge', ar: 'أدنى الحلق' },
+    noon: noonIzharBase('خ (Kha)', 'الخاء (خ)', 'haut de la gorge', 'أدنى الحلق', {
       arabic: 'مِنْ خَوْفٍ',
       transliteration: 'min khawfin',
-      translation: 'contre la peur',
-      surahRef: 'Quraysh 106:4',
+      translation: { fr: 'contre la peur', ar: 'إظهار النون عند الخاء' },
+      surahRef: { fr: 'Quraysh 106:4', ar: 'سورة قريش (١٠٦: ٤)' },
     }),
-    meem: meemIzharBase('خ (Kha)', {
+    meem: meemIzharBase('خ (Kha)', 'الخاء (خ)', {
       arabic: 'هُمْ خَيْرُ الْبَرِيَّةِ',
       transliteration: 'hum khayru-l-bariyyah',
-      translation: 'ce sont eux les meilleurs de la création',
-      surahRef: 'Al-Bayyinah 98:7',
+      translation: {
+        fr: 'ce sont eux les meilleurs de la création',
+        ar: 'إظهار الميم عند الخاء',
+      },
+      surahRef: { fr: 'Al-Bayyinah 98:7', ar: 'سورة البيّنة (٩٨: ٧)' },
     }),
   },
   {
@@ -470,18 +607,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'د',
     nameFr: 'Dal',
     nameAr: 'دال',
-    makhrajShort: 'Pointe de la langue',
-    noon: noonIkhfaBase('د (Dal)', false, {
+    makhrajShort: { fr: 'Pointe de la langue', ar: 'طرف اللسان مع أصول الثنايا' },
+    noon: noonIkhfaBase('د (Dal)', 'الدال (د)', false, {
       arabic: 'مِن دُونِ اللَّهِ',
       transliteration: 'min dûni-llâhi',
-      translation: 'en dehors d’Allah',
-      surahRef: 'Al-Baqarah 2:23',
+      translation: { fr: 'en dehors d’Allah', ar: 'إخفاء النون عند الدال' },
+      surahRef: { fr: 'Al-Baqarah 2:23', ar: 'سورة البقرة (٢: ٢٣)' },
     }),
-    meem: meemIzharBase('د (Dal)', {
+    meem: meemIzharBase('د (Dal)', 'الدال (د)', {
       arabic: 'لَكُمْ دِينُكُمْ',
       transliteration: 'lakum dînukum',
-      translation: 'à vous votre religion',
-      surahRef: 'Al-Kafirun 109:6',
+      translation: { fr: 'à vous votre religion', ar: 'إظهار الميم عند الدال' },
+      surahRef: { fr: 'Al-Kafirun 109:6', ar: 'سورة الكافرون (١٠٩: ٦)' },
     }),
   },
   {
@@ -490,18 +627,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ذ',
     nameFr: 'Dhal',
     nameAr: 'ذال',
-    makhrajShort: 'Bout de la langue / dents',
-    noon: noonIkhfaBase('ذ (Dhal)', false, {
+    makhrajShort: { fr: 'Bout de la langue / dents', ar: 'طرف اللسان مع أطراف الثنايا' },
+    noon: noonIkhfaBase('ذ (Dhal)', 'الذال (ذ)', false, {
       arabic: 'مِن ذَهَبٍ',
       transliteration: 'min dhahabin',
-      translation: 'd’or',
-      surahRef: 'Al-Kahf 18:31',
+      translation: { fr: 'd’or', ar: 'إخفاء النون عند الذال' },
+      surahRef: { fr: 'Al-Kahf 18:31', ar: 'سورة الكهف (١٨: ٣١)' },
     }),
-    meem: meemIzharBase('ذ (Dhal)', {
+    meem: meemIzharBase('ذ (Dhal)', 'الذال (ذ)', {
       arabic: 'لَهُمْ ذِكْرَاهُمْ',
       transliteration: 'lahum dhikrâhum',
-      translation: 'leur rappel',
-      surahRef: 'Muhammad 47:18',
+      translation: { fr: 'leur rappel', ar: 'إظهار الميم عند الذال' },
+      surahRef: { fr: 'Muhammad 47:18', ar: 'سورة محمّد (٤٧: ١٨)' },
     }),
   },
   {
@@ -510,29 +647,36 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ر',
     nameFr: 'Ra',
     nameAr: 'راء',
-    makhrajShort: 'Pointe de la langue',
+    makhrajShort: { fr: 'Pointe de la langue', ar: 'طرف اللسان مع اللثة' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham sans ghunna',
-      arabicName: 'الإدغام بغير غنة',
+      ruleName: { fr: 'Al-Idgham sans ghunna', ar: 'الإدغام بغير غنّة' },
+      arabicName: 'الإدغام بغير غنّة',
       hasGhunna: false,
-      ghunnaLabel: 'Sans ghunna',
-      explanation:
-        'La lettre ر (Ra) fait partie des lettres d’Al-Idgham (يَرْمَلُون), et plus précisément du duo ل et ر où la fusion est totale et sans ghunna.',
-      articulationTip:
-        'Faites disparaître complètement le son du Noon (et toute nasalisation) pour prononcer directement un ر doublé et net.',
+      ghunnaLabel: { fr: 'Sans ghunna', ar: 'بغير غنّة' },
+      explanation: {
+        fr: 'La lettre ر (Ra) fait partie des lettres d’Al-Idgham (يَرْمَلُون), et plus précisément du duo ل et ر où la fusion est totale et sans ghunna.',
+        ar: 'الراء (ر) من حروف الإدغام « يَرْمَلُون »، وتختص مع اللام بالإدغام الكامل بغير غنّة؛ حيث يذهب صوت النون والغنّة تماماً.',
+      },
+      articulationTip: {
+        fr: 'Faites disparaître complètement le son du Noon (et toute nasalisation) pour prononcer directement un ر doublé et net.',
+        ar: 'انتقل من الحركة السابقة إلى راء مشدّدة صافية مباشرةً دون أي أثر لصوت الخيشوم.',
+      },
       example: {
         arabic: 'مِن رَّبِّكَ',
         transliteration: 'mir-rabbika',
-        translation: 'de la part de ton Seigneur',
-        surahRef: 'Al-Kahf 18:27',
+        translation: {
+          fr: 'de la part de ton Seigneur',
+          ar: 'إدغام كامل بغير غنّة في الراء',
+        },
+        surahRef: { fr: 'Al-Kahf 18:27', ar: 'سورة الكهف (١٨: ٢٧)' },
       },
     },
-    meem: meemIzharBase('ر (Ra)', {
+    meem: meemIzharBase('ر (Ra)', 'الراء (ر)', {
       arabic: 'عَلَيْهِمْ رَبُّهُم',
       transliteration: '‘alayhim rabbuhum',
-      translation: 'leur Seigneur sur eux',
-      surahRef: 'Ash-Shams 91:14',
+      translation: { fr: 'leur Seigneur sur eux', ar: 'إظهار الميم عند الراء' },
+      surahRef: { fr: 'Ash-Shams 91:14', ar: 'سورة الشمس (٩١: ١٤)' },
     }),
   },
   {
@@ -541,18 +685,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ز',
     nameFr: 'Zay',
     nameAr: 'زاي',
-    makhrajShort: 'Pointe de la langue',
-    noon: noonIkhfaBase('ز (Zay)', false, {
+    makhrajShort: { fr: 'Pointe de la langue', ar: 'طرف اللسان (حرف صفير)' },
+    noon: noonIkhfaBase('ز (Zay)', 'الزاي (ز)', false, {
       arabic: 'أَنزَلْنَاهُ',
       transliteration: 'anzalnâhu',
-      translation: 'Nous l’avons fait descendre',
-      surahRef: 'Al-Qadr 97:1',
+      translation: { fr: 'Nous l’avons fait descendre', ar: 'إخفاء النون عند الزاي' },
+      surahRef: { fr: 'Al-Qadr 97:1', ar: 'سورة القدر (٩٧: ١)' },
     }),
-    meem: meemIzharBase('ز (Zay)', {
+    meem: meemIzharBase('ز (Zay)', 'الزاي (ز)', {
       arabic: 'أَمْ زَاغَتْ',
       transliteration: 'am zâghat',
-      translation: 'ou bien [nos regards] ont-ils dévié',
-      surahRef: 'Sad 38:63',
+      translation: {
+        fr: 'ou bien [nos regards] ont-ils dévié',
+        ar: 'إظهار الميم عند الزاي',
+      },
+      surahRef: { fr: 'Sad 38:63', ar: 'سورة ص (٣٨: ٦٣)' },
     }),
   },
   {
@@ -561,18 +708,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'س',
     nameFr: 'Sin',
     nameAr: 'سين',
-    makhrajShort: 'Pointe de la langue',
-    noon: noonIkhfaBase('س (Sin)', false, {
+    makhrajShort: { fr: 'Pointe de la langue', ar: 'طرف اللسان (حرف صفير)' },
+    noon: noonIkhfaBase('س (Sin)', 'السين (س)', false, {
       arabic: 'الْإِنسَانَ',
       transliteration: 'al-insâna',
-      translation: 'l’être humain',
-      surahRef: 'Al-‘Alaq 96:2',
+      translation: { fr: 'l’être humain', ar: 'إخفاء النون عند السين' },
+      surahRef: { fr: 'Al-‘Alaq 96:2', ar: 'سورة العلق (٩٦: ٢)' },
     }),
-    meem: meemIzharBase('س (Sin)', {
+    meem: meemIzharBase('س (Sin)', 'السين (س)', {
       arabic: 'فَوْقَكُمْ سَبْعًا',
       transliteration: 'fawqakum sab‘an',
-      translation: 'au-dessus de vous sept [cieux]',
-      surahRef: 'An-Naba 78:12',
+      translation: {
+        fr: 'au-dessus de vous sept [cieux]',
+        ar: 'إظهار الميم عند السين',
+      },
+      surahRef: { fr: 'An-Naba 78:12', ar: 'سورة النبأ (٧٨: ١٢)' },
     }),
   },
   {
@@ -581,18 +731,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ش',
     nameFr: 'Shin',
     nameAr: 'شين',
-    makhrajShort: 'Milieu de la langue',
-    noon: noonIkhfaBase('ش (Shin)', false, {
+    makhrajShort: { fr: 'Milieu de la langue', ar: 'وسط اللسان' },
+    noon: noonIkhfaBase('ش (Shin)', 'الشين (ش)', false, {
       arabic: 'مِن شَرِّ',
       transliteration: 'min sharri',
-      translation: 'contre le mal',
-      surahRef: 'Al-Falaq 113:2',
+      translation: { fr: 'contre le mal', ar: 'إخفاء النون عند الشين' },
+      surahRef: { fr: 'Al-Falaq 113:2', ar: 'سورة الفلق (١١٣: ٢)' },
     }),
-    meem: meemIzharBase('ش (Shin)', {
+    meem: meemIzharBase('ش (Shin)', 'الشين (ش)', {
       arabic: 'هُمْ شَرُّ الْبَرِيَّةِ',
       transliteration: 'hum sharru-l-bariyyah',
-      translation: 'ce sont eux les pires de la création',
-      surahRef: 'Al-Bayyinah 98:6',
+      translation: {
+        fr: 'ce sont eux les pires de la création',
+        ar: 'إظهار الميم عند الشين',
+      },
+      surahRef: { fr: 'Al-Bayyinah 98:6', ar: 'سورة البيّنة (٩٨: ٦)' },
     }),
   },
   {
@@ -601,18 +754,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ص',
     nameFr: 'Sad',
     nameAr: 'صاد',
-    makhrajShort: 'Pointe de la langue (emph.)',
-    noon: noonIkhfaBase('ص (Sad)', true, {
+    makhrajShort: { fr: 'Pointe de la langue (emph.)', ar: 'طرف اللسان (حرف استعلاء)' },
+    noon: noonIkhfaBase('ص (Sad)', 'الصاد (ص)', true, {
       arabic: 'عَن صَلَاتِهِمْ',
       transliteration: '‘an salâtihim',
-      translation: 'de leur prière',
-      surahRef: 'Al-Ma‘un 107:5',
+      translation: { fr: 'de leur prière', ar: 'إخفاء النون عند الصاد بغنّة مفخّمة' },
+      surahRef: { fr: 'Al-Ma‘un 107:5', ar: 'سورة الماعون (١٠٧: ٥)' },
     }),
-    meem: meemIzharBase('ص (Sad)', {
+    meem: meemIzharBase('ص (Sad)', 'الصاد (ص)', {
       arabic: 'كُنتُمْ صَادِقِينَ',
       transliteration: 'kuntum sâdiqîn',
-      translation: 'si vous êtes véridiques',
-      surahRef: 'Al-Baqarah 2:23',
+      translation: { fr: 'si vous êtes véridiques', ar: 'إظهار الميم عند الصاد' },
+      surahRef: { fr: 'Al-Baqarah 2:23', ar: 'سورة البقرة (٢: ٢٣)' },
     }),
   },
   {
@@ -621,18 +774,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ض',
     nameFr: 'Dad',
     nameAr: 'ضاد',
-    makhrajShort: 'Bord de la langue (emph.)',
-    noon: noonIkhfaBase('ض (Dad)', true, {
+    makhrajShort: { fr: 'Bord de la langue (emph.)', ar: 'حافة اللسان مع الأضراس' },
+    noon: noonIkhfaBase('ض (Dad)', 'الضاد (ض)', true, {
       arabic: 'مِن ضَعْفٍ',
       transliteration: 'min da‘fin',
-      translation: 'de faiblesse',
-      surahRef: 'Ar-Rum 30:54',
+      translation: { fr: 'de faiblesse', ar: 'إخفاء النون عند الضاد بغنّة مفخّمة' },
+      surahRef: { fr: 'Ar-Rum 30:54', ar: 'سورة الروم (٣٠: ٥٤)' },
     }),
-    meem: meemIzharBase('ض (Dad)', {
+    meem: meemIzharBase('ض (Dad)', 'الضاد (ض)', {
       arabic: 'وَامْضُوا',
       transliteration: 'wamdû',
-      translation: 'et poursuivez votre route',
-      surahRef: 'Al-Hijr 15:65',
+      translation: { fr: 'et poursuivez votre route', ar: 'إظهار الميم عند الضاد' },
+      surahRef: { fr: 'Al-Hijr 15:65', ar: 'سورة الحجر (١٥: ٦٥)' },
     }),
   },
   {
@@ -641,18 +794,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ط',
     nameFr: 'Ta (emph.)',
     nameAr: 'طاء',
-    makhrajShort: 'Pointe de la langue (emph.)',
-    noon: noonIkhfaBase('ط (Ta emphatique)', true, {
+    makhrajShort: { fr: 'Pointe de la langue (emph.)', ar: 'طرف اللسان (حرف استعلاء)' },
+    noon: noonIkhfaBase('ط (Ta emphatique)', 'الطاء (ط)', true, {
       arabic: 'مِن طِينٍ',
       transliteration: 'min tînin',
-      translation: 'd’argile',
-      surahRef: 'Al-An‘am 6:2',
+      translation: { fr: 'd’argile', ar: 'إخفاء النون عند الطاء بغنّة مفخّمة' },
+      surahRef: { fr: 'Al-An‘am 6:2', ar: 'سورة الأنعام (٦: ٢)' },
     }),
-    meem: meemIzharBase('ط (Ta emphatique)', {
+    meem: meemIzharBase('ط (Ta emphatique)', 'الطاء (ط)', {
       arabic: 'عَلَيْهِمْ طَيْرًا',
       transliteration: '‘alayhim tayran',
-      translation: 'sur eux des oiseaux',
-      surahRef: 'Al-Fil 105:3',
+      translation: { fr: 'sur eux des oiseaux', ar: 'إظهار الميم عند الطاء' },
+      surahRef: { fr: 'Al-Fil 105:3', ar: 'سورة الفيل (١٠٥: ٣)' },
     }),
   },
   {
@@ -661,18 +814,21 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ظ',
     nameFr: 'Dha (emph.)',
     nameAr: 'ظاء',
-    makhrajShort: 'Bout de la langue (emph.)',
-    noon: noonIkhfaBase('ظ (Dha emphatique)', true, {
+    makhrajShort: { fr: 'Bout de la langue (emph.)', ar: 'طرف اللسان مع الثنايا (مفخّم)' },
+    noon: noonIkhfaBase('ظ (Dha emphatique)', 'الظاء (ظ)', true, {
       arabic: 'مِن ظَهِيرٍ',
       transliteration: 'min zahîrin',
-      translation: 'aucun soutien',
-      surahRef: 'Saba 34:22',
+      translation: { fr: 'aucun soutien', ar: 'إخفاء النون عند الظاء بغنّة مفخّمة' },
+      surahRef: { fr: 'Saba 34:22', ar: 'سورة سبأ (٣٤: ٢٢)' },
     }),
-    meem: meemIzharBase('ظ (Dha emphatique)', {
+    meem: meemIzharBase('ظ (Dha emphatique)', 'الظاء (ظ)', {
       arabic: 'وَأَنتُمْ ظَالِمُونَ',
       transliteration: 'wa antum zâlimûn',
-      translation: 'alors que vous étiez injustes',
-      surahRef: 'Al-Baqarah 2:51',
+      translation: {
+        fr: 'alors que vous étiez injustes',
+        ar: 'إظهار الميم عند الظاء',
+      },
+      surahRef: { fr: 'Al-Baqarah 2:51', ar: 'سورة البقرة (٢: ٥١)' },
     }),
   },
   {
@@ -681,18 +837,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ع',
     nameFr: '‘Ayn',
     nameAr: 'عين',
-    makhrajShort: 'Milieu de la gorge',
-    noon: noonIzharBase('ع (‘Ayn)', 'milieu de la gorge', {
+    makhrajShort: { fr: 'Milieu de la gorge', ar: 'وسط الحلق' },
+    noon: noonIzharBase('ع (‘Ayn)', 'العين (ع)', 'milieu de la gorge', 'وسط الحلق', {
       arabic: 'أَنْعَمْتَ',
       transliteration: 'an‘amta',
-      translation: 'Tu as comblé de bienfaits',
-      surahRef: 'Al-Fatihah 1:7',
+      translation: { fr: 'Tu as comblé de bienfaits', ar: 'إظهار النون عند العين' },
+      surahRef: { fr: 'Al-Fatihah 1:7', ar: 'سورة الفاتحة (١: ٧)' },
     }),
-    meem: meemIzharBase('ع (‘Ayn)', {
+    meem: meemIzharBase('ع (‘Ayn)', 'العين (ع)', {
       arabic: 'لَهُمْ عَذَابٌ',
       transliteration: 'lahum ‘adhâbun',
-      translation: 'ils auront un châtiment',
-      surahRef: 'Al-Baqarah 2:7',
+      translation: { fr: 'ils auront un châtiment', ar: 'إظهار الميم عند العين' },
+      surahRef: { fr: 'Al-Baqarah 2:7', ar: 'سورة البقرة (٢: ٧)' },
     }),
   },
   {
@@ -701,18 +857,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'غ',
     nameFr: 'Ghayn',
     nameAr: 'غين',
-    makhrajShort: 'Haut de la gorge',
-    noon: noonIzharBase('غ (Ghayn)', 'haut de la gorge', {
+    makhrajShort: { fr: 'Haut de la gorge', ar: 'أدنى الحلق' },
+    noon: noonIzharBase('غ (Ghayn)', 'الغين (غ)', 'haut de la gorge', 'أدنى الحلق', {
       arabic: 'مِنْ غِلٍّ',
       transliteration: 'min ghillin',
-      translation: 'de rancœur',
-      surahRef: 'Al-A‘raf 7:43',
+      translation: { fr: 'de rancœur', ar: 'إظهار النون عند الغين' },
+      surahRef: { fr: 'Al-A‘raf 7:43', ar: 'سورة الأعراف (٧: ٤٣)' },
     }),
-    meem: meemIzharBase('غ (Ghayn)', {
+    meem: meemIzharBase('غ (Ghayn)', 'الغين (غ)', {
       arabic: 'عَلَيْهِمْ غَيْرِ',
       transliteration: '‘alayhim ghayri',
-      translation: 'sur eux, non pas',
-      surahRef: 'Al-Fatihah 1:7',
+      translation: { fr: 'sur eux, non pas', ar: 'إظهار الميم عند الغين' },
+      surahRef: { fr: 'Al-Fatihah 1:7', ar: 'سورة الفاتحة (١: ٧)' },
     }),
   },
   {
@@ -721,20 +877,24 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ف',
     nameFr: 'Fa',
     nameAr: 'فاء',
-    makhrajShort: 'Lèvre inférieure / incisives',
-    noon: noonIkhfaBase('ف (Fa)', false, {
+    makhrajShort: {
+      fr: 'Lèvre inférieure / incisives',
+      ar: 'بطن الشفة السفلى مع أطراف الثنايا',
+    },
+    noon: noonIkhfaBase('ف (Fa)', 'الفاء (ف)', false, {
       arabic: 'انفَطَرَتْ',
       transliteration: 'infatarat',
-      translation: 'se fendra',
-      surahRef: 'Al-Infitar 82:1',
+      translation: { fr: 'se fendra', ar: 'إخفاء النون عند الفاء' },
+      surahRef: { fr: 'Al-Infitar 82:1', ar: 'سورة الانفطار (٨٢: ١)' },
     }),
     meem: meemIzharBase(
       'ف (Fa)',
+      'الفاء (ف)',
       {
         arabic: 'هُمْ فِيهَا',
         transliteration: 'hum fîhâ',
-        translation: 'ils y demeureront',
-        surahRef: 'Al-Baqarah 2:39',
+        translation: { fr: 'ils y demeureront', ar: 'إظهار شفوي مع الحذر عند الفاء' },
+        surahRef: { fr: 'Al-Baqarah 2:39', ar: 'سورة البقرة (٢: ٣٩)' },
       },
       true
     ),
@@ -745,18 +905,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ق',
     nameFr: 'Qaf',
     nameAr: 'قاف',
-    makhrajShort: 'Fond de la langue (emph.)',
-    noon: noonIkhfaBase('ق (Qaf)', true, {
+    makhrajShort: { fr: 'Fond de la langue (emph.)', ar: 'أقصى اللسان (حرف استعلاء)' },
+    noon: noonIkhfaBase('ق (Qaf)', 'القاف (ق)', true, {
       arabic: 'مِن قَبْلُ',
       transliteration: 'min qablu',
-      translation: 'auparavant',
-      surahRef: 'Ar-Rum 30:4',
+      translation: { fr: 'auparavant', ar: 'إخفاء النون عند القاف بغنّة مفخّمة' },
+      surahRef: { fr: 'Ar-Rum 30:4', ar: 'سورة الروم (٣٠: ٤)' },
     }),
-    meem: meemIzharBase('ق (Qaf)', {
+    meem: meemIzharBase('ق (Qaf)', 'القاف (ق)', {
       arabic: 'لَهُمْ قُلُوبٌ',
       transliteration: 'lahum qulûbun',
-      translation: 'ils ont des cœurs',
-      surahRef: 'Al-A‘raf 7:179',
+      translation: { fr: 'ils ont des cœurs', ar: 'إظهار الميم عند القاف' },
+      surahRef: { fr: 'Al-A‘raf 7:179', ar: 'سورة الأعراف (٧: ١٧٩)' },
     }),
   },
   {
@@ -765,18 +925,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ك',
     nameFr: 'Kaf',
     nameAr: 'كاف',
-    makhrajShort: 'Fond de la langue',
-    noon: noonIkhfaBase('ك (Kaf)', false, {
+    makhrajShort: { fr: 'Fond de la langue', ar: 'أقصى اللسان' },
+    noon: noonIkhfaBase('ك (Kaf)', 'الكاف (ك)', false, {
       arabic: 'مِن كُلِّ أَمْرٍ',
       transliteration: 'min kulli amrin',
-      translation: 'pour tout ordre',
-      surahRef: 'Al-Qadr 97:4',
+      translation: { fr: 'pour tout ordre', ar: 'إخفاء النون عند الكاف' },
+      surahRef: { fr: 'Al-Qadr 97:4', ar: 'سورة القدر (٩٧: ٤)' },
     }),
-    meem: meemIzharBase('ك (Kaf)', {
+    meem: meemIzharBase('ك (Kaf)', 'الكاف (ك)', {
       arabic: 'أَمْ كُنتُمْ',
       transliteration: 'am kuntum',
-      translation: 'ou bien étiez-vous',
-      surahRef: 'Al-Baqarah 2:133',
+      translation: { fr: 'ou bien étiez-vous', ar: 'إظهار الميم عند الكاف' },
+      surahRef: { fr: 'Al-Baqarah 2:133', ar: 'سورة البقرة (٢: ١٣٣)' },
     }),
   },
   {
@@ -785,29 +945,33 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ل',
     nameFr: 'Lam',
     nameAr: 'لام',
-    makhrajShort: 'Bords avant de la langue',
+    makhrajShort: { fr: 'Bords avant de la langue', ar: 'أدنى حافتي اللسان إلى منتهاها' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham sans ghunna',
-      arabicName: 'الإدغام بغير غنة',
+      ruleName: { fr: 'Al-Idgham sans ghunna', ar: 'الإدغام بغير غنّة' },
+      arabicName: 'الإدغام بغير غنّة',
       hasGhunna: false,
-      ghunnaLabel: 'Sans ghunna',
-      explanation:
-        'La lettre ل (Lam) appartient aux lettres d’Al-Idgham (يَرْمَلُون), dans le sous-groupe sans ghunna (ل et ر). Le Noon fusionne intégralement dans le Lam.',
-      articulationTip:
-        'Passez directement de la voyelle précédente au ل doublé sans aucune résonance nasale.',
+      ghunnaLabel: { fr: 'Sans ghunna', ar: 'بغير غنّة' },
+      explanation: {
+        fr: 'La lettre ل (Lam) appartient aux lettres d’Al-Idgham (يَرْمَلُون), dans le sous-groupe sans ghunna (ل et ر). Le Noon fusionne intégralement dans le Lam.',
+        ar: 'اللام (ل) من حروف « يَرْمَلُون »، وتختص مع الراء بالإدغام الكامل بغير غنّة؛ فتدخل النون بالكامل في اللام المشدّدة.',
+      },
+      articulationTip: {
+        fr: 'Passez directement de la voyelle précédente au ل doublé sans aucune résonance nasale.',
+        ar: 'انتقل مباشرةً من الحركة السابقة إلى لام مشدّدة صافية دون إشراك الخيشوم.',
+      },
       example: {
         arabic: 'مِن لَّدُنْهُ',
         transliteration: 'mil-ladunhu',
-        translation: 'de Sa part',
-        surahRef: 'Al-Kahf 18:2',
+        translation: { fr: 'de Sa part', ar: 'إدغام كامل بغير غنّة في اللام' },
+        surahRef: { fr: 'Al-Kahf 18:2', ar: 'سورة الكهف (١٨: ٢)' },
       },
     },
-    meem: meemIzharBase('ل (Lam)', {
+    meem: meemIzharBase('ل (Lam)', 'اللام (ل)', {
       arabic: 'أَمْ لَمْ',
       transliteration: 'am lam',
-      translation: 'ou ne pas',
-      surahRef: 'Al-Baqarah 2:6',
+      translation: { fr: 'ou ne pas', ar: 'إظهار الميم عند اللام' },
+      surahRef: { fr: 'Al-Baqarah 2:6', ar: 'سورة البقرة (٢: ٦)' },
     }),
   },
   {
@@ -816,39 +980,47 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'م',
     nameFr: 'Mim',
     nameAr: 'ميم',
-    makhrajShort: 'Les deux lèvres',
+    makhrajShort: { fr: 'Les deux lèvres', ar: 'الشفتان' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham avec ghunna',
-      arabicName: 'الإدغام بغنة',
+      ruleName: { fr: 'Al-Idgham avec ghunna', ar: 'الإدغام بغنّة (كامل)' },
+      arabicName: 'الإدغام بغنّة',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'La lettre م (Mim) appartient au groupe يَنْمُو (ي ن م و) de l’Idgham avec ghunna. Le Noon fusionne complètement dans le Mim avec une nasalisation de 2 temps.',
-      articulationTip:
-        'Fermez les lèvres sur un مّ doublé et maintenez la résonance nasale pendant 2 temps complets.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'La lettre م (Mim) appartient au groupe يَنْمُو (ي ن م و) de l’Idgham avec ghunna. Le Noon fusionne complètement dans le Mim avec une nasalisation de 2 temps.',
+        ar: 'الميم (م) من حروف « يَنْمُو »؛ فتُدغم النون الساكنة أو التنوين فيها إدغاماً كاملاً بغنّة أكمل ما تكون بمقدار حركتين.',
+      },
+      articulationTip: {
+        fr: 'Fermez les lèvres sur un مّ doublé et maintenez la résonance nasale pendant 2 temps complets.',
+        ar: 'أطبق الشفتين على ميم مشدّدة (مّ) مع إشباع الغنّة من الخيشوم بمقدار حركتين.',
+      },
       example: {
         arabic: 'مِن مَّسَدٍ',
         transliteration: 'mim-masadin',
-        translation: 'de fibres de palmier',
-        surahRef: 'Al-Masad 111:5',
+        translation: { fr: 'de fibres de palmier', ar: 'إدغام كامل بغنّة في الميم' },
+        surahRef: { fr: 'Al-Masad 111:5', ar: 'سورة المسد (١١١: ٥)' },
       },
     },
     meem: {
       family: 'idgham',
-      ruleName: 'Al-Idgham Ash-Shafawi',
+      ruleName: { fr: 'Al-Idgham Ash-Shafawi', ar: 'الإدغام الشفوي' },
       arabicName: 'الإدغام الشفوي',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'Lorsqu’un Meem Sakinah (مْ) rencontre un autre م (Mim), les deux lettres fusionnent en un seul Mim avec shaddah (مّ) accompagné d’une ghunna de 2 temps.',
-      articulationTip:
-        'Gardez les lèvres fermées sur un seul مّ appuyé en tenant le bourdonnement nasal pendant 2 temps.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'Lorsqu’un Meem Sakinah (مْ) rencontre un autre م (Mim), les deux lettres fusionnent en un seul Mim avec shaddah (مّ) accompagné d’une ghunna de 2 temps.',
+        ar: 'عند التقاء الميم الساكنة بميم متحرّكة تليها، تُدغم الأولى في الثانية إدغام مثلين صغير لتصيرا ميماً مشدّدة بغنّة حركتين.',
+      },
+      articulationTip: {
+        fr: 'Gardez les lèvres fermées sur un seul مّ appuyé en tenant le bourdonnement nasal pendant 2 temps.',
+        ar: 'أبقِ الشفتين مطبقتين على ميم مشدّدة واحدة مع إشباع الغنّة في الخيشوم حركتين.',
+      },
       example: {
         arabic: 'لَهُم مَّغْفِرَةٌ',
         transliteration: 'lahum-maghfiratun',
-        translation: 'ils auront un pardon',
-        surahRef: 'Al-Ma’idah 5:9',
+        translation: { fr: 'ils auront un pardon', ar: 'إدغام شفوي بغنّة' },
+        surahRef: { fr: 'Al-Ma’idah 5:9', ar: 'سورة المائدة (٥: ٩)' },
       },
     },
   },
@@ -858,29 +1030,36 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ن',
     nameFr: 'Noon',
     nameAr: 'نون',
-    makhrajShort: 'Pointe de la langue / nez',
+    makhrajShort: { fr: 'Pointe de la langue / nez', ar: 'طرف اللسان والخيشوم' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham avec ghunna',
-      arabicName: 'الإدغام بغنة',
+      ruleName: { fr: 'Al-Idgham avec ghunna', ar: 'الإدغام بغنّة (كامل)' },
+      arabicName: 'الإدغام بغنّة',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'La lettre ن (Noon) appartient au groupe يَنْمُو (ي ن م و) de l’Idgham avec ghunna. Les deux Noon fusionnent en un نّ doublé avec 2 temps de nasalisation.',
-      articulationTip:
-        'Prononcez un seul نّ appuyé tout en laissant résonner la ghunna dans la cavité nasale pendant 2 temps.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'La lettre ن (Noon) appartient au groupe يَنْمُو (ي ن م و) de l’Idgham avec ghunna. Les deux Noon fusionnent en un نّ doublé avec 2 temps de nasalisation.',
+        ar: 'النون (ن) من حروف « يَنْمُو »؛ فتُدغم النون الساكنة أو التنوين في النون المتحرّكة إدغاماً كاملاً بغنّة حركتين.',
+      },
+      articulationTip: {
+        fr: 'Prononcez un seul نّ appuyé tout en laissant résonner la ghunna dans la cavité nasale pendant 2 temps.',
+        ar: 'انطق نوناً واحدة مشدّدة (نّ) مع إشباع الغنّة بمقدار حركتين كاملتين.',
+      },
       example: {
         arabic: 'مِن نِّعْمَةٍ',
         transliteration: 'min-ni‘matin',
-        translation: 'de bienfait',
-        surahRef: 'An-Nahl 16:53',
+        translation: { fr: 'de bienfait', ar: 'إدغام كامل بغنّة في النون' },
+        surahRef: { fr: 'An-Nahl 16:53', ar: 'سورة النحل (١٦: ٥٣)' },
       },
     },
-    meem: meemIzharBase('ن (Noon)', {
+    meem: meemIzharBase('ن (Noon)', 'النون (ن)', {
       arabic: 'أَلَمْ نَشْرَحْ',
       transliteration: 'alam nashrah',
-      translation: 'n’avons-Nous pas ouvert [ta poitrine]',
-      surahRef: 'Ash-Sharh 94:1',
+      translation: {
+        fr: 'n’avons-Nous pas ouvert [ta poitrine]',
+        ar: 'إظهار الميم عند النون',
+      },
+      surahRef: { fr: 'Ash-Sharh 94:1', ar: 'سورة الشرح (٩٤: ١)' },
     }),
   },
   {
@@ -889,18 +1068,18 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'هـ',
     nameFr: 'Ha (profond)',
     nameAr: 'هاء',
-    makhrajShort: 'Fond de la gorge',
-    noon: noonIzharBase('هـ (Ha)', 'fond de la gorge', {
+    makhrajShort: { fr: 'Fond de la gorge', ar: 'أقصى الحلق' },
+    noon: noonIzharBase('هـ (Ha)', 'الهاء (هـ)', 'fond de la gorge', 'أقصى الحلق', {
       arabic: 'مِنْ هَادٍ',
       transliteration: 'min hâdin',
-      translation: 'aucun guide',
-      surahRef: 'Ar-Ra‘d 13:33',
+      translation: { fr: 'aucun guide', ar: 'إظهار النون عند الهاء' },
+      surahRef: { fr: 'Ar-Ra‘d 13:33', ar: 'سورة الرعد (١٣: ٣٣)' },
     }),
-    meem: meemIzharBase('هـ (Ha)', {
+    meem: meemIzharBase('هـ (Ha)', 'الهاء (هـ)', {
       arabic: 'أَمْهِلْهُمْ',
       transliteration: 'amhilhum',
-      translation: 'accorde-leur un répit',
-      surahRef: 'At-Tariq 86:17',
+      translation: { fr: 'accorde-leur un répit', ar: 'إظهار الميم عند الهاء' },
+      surahRef: { fr: 'At-Tariq 86:17', ar: 'سورة الطارق (٨٦: ١٧)' },
     }),
   },
   {
@@ -909,36 +1088,47 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'و',
     nameFr: 'Waw',
     nameAr: 'واو',
-    makhrajShort: 'Les deux lèvres',
+    makhrajShort: { fr: 'Les deux lèvres', ar: 'الشفتان' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham avec ghunna',
-      arabicName: 'الإدغام بغنة',
+      ruleName: { fr: 'Al-Idgham avec ghunna', ar: 'الإدغام بغنّة (ناقص)' },
+      arabicName: 'الإدغام بغنّة',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'Entre deux mots, la lettre و (Waw) déclenche un Idgham avec ghunna (groupe يَنْمُو) : le Noon fusionne dans le و avec 2 temps de nasalisation.',
-      articulationTip:
-        'Arrondissez les lèvres pour le و tout en laissant passer une résonance nasale de 2 temps (fusion incomplète / Naqis).',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'Entre deux mots, la lettre و (Waw) déclenche un Idgham avec ghunna (groupe يَنْمُو) : le Noon fusionne dans le و avec 2 temps de nasalisation.',
+        ar: 'إذا التقت النون الساكنة أو التنوين بالواو في كلمتين، يكون الحكم إدغاماً ناقصاً بغنّة بمقدار حركتين (من حروف « يَنْمُو »).',
+      },
+      articulationTip: {
+        fr: 'Arrondissez les lèvres pour le و tout en laissant passer une résonance nasale de 2 temps (fusion incomplète / Naqis).',
+        ar: 'ضمّ الشفتين للواو مع مصاحبة صوت الغنّة من الخيشوم بمقدار حركتين (إدغام ناقص).',
+      },
       example: {
         arabic: 'مِن وَالٍ',
         transliteration: 'miw-wâlin',
-        translation: 'aucun protecteur',
-        surahRef: 'Ar-Ra‘d 13:11',
+        translation: { fr: 'aucun protecteur', ar: 'إدغام ناقص بغنّة في الواو' },
+        surahRef: { fr: 'Ar-Ra‘d 13:11', ar: 'سورة الرعد (١٣: ١١)' },
       },
       specialNote: {
         kind: 'exception',
-        title: 'Exception dans un même mot : Al-Izhar Mutlaq',
-        body: 'Si نْ et و se suivent dans le même mot (قِنْوَانٌ, صِنْوَانٌ), on applique Al-Izhar Mutlaq : prononciation claire et sans ghunna.',
+        title: {
+          fr: 'Exception dans un même mot : Al-Izhar Mutlaq',
+          ar: 'استثناء الكلمة الواحدة : الإظهار المطلق',
+        },
+        body: {
+          fr: 'Si نْ et و se suivent dans le même mot (قِنْوَانٌ, صِنْوَانٌ), on applique Al-Izhar Mutlaq : prononciation claire et sans ghunna.',
+          ar: 'إذا التقت النون الساكنة بالواو في كلمة واحدة (قِنْوَانٌ، صِنْوَانٌ) يمتنع الإدغام ويُطبّق الإظهار المطلق بغير غنّة.',
+        },
       },
     },
     meem: meemIzharBase(
       'و (Waw)',
+      'الواو (و)',
       {
         arabic: 'عَلَيْهِمْ وَلَا',
         transliteration: '‘alayhim wa lâ',
-        translation: 'sur eux, ni',
-        surahRef: 'Al-Fatihah 1:7',
+        translation: { fr: 'sur eux, ni', ar: 'إظهار شفوي مع الحذر عند الواو' },
+        surahRef: { fr: 'Al-Fatihah 1:7', ar: 'سورة الفاتحة (١: ٧)' },
       },
       true
     ),
@@ -949,441 +1139,517 @@ export const ARABIC_LETTERS: ArabicLetterEntry[] = [
     displayChar: 'ي',
     nameFr: 'Ya',
     nameAr: 'ياء',
-    makhrajShort: 'Milieu de la langue',
+    makhrajShort: { fr: 'Milieu de la langue', ar: 'وسط اللسان' },
     noon: {
       family: 'idgham',
-      ruleName: 'Al-Idgham avec ghunna',
-      arabicName: 'الإدغام بغنة',
+      ruleName: { fr: 'Al-Idgham avec ghunna', ar: 'الإدغام بغنّة (ناقص)' },
+      arabicName: 'الإدغام بغنّة',
       hasGhunna: true,
-      ghunnaLabel: 'Ghunna de 2 temps',
-      explanation:
-        'Entre deux mots, la lettre ي (Ya) déclenche un Idgham avec ghunna (groupe يَنْمُو) : le Noon fusionne dans le ي avec 2 temps de nasalisation.',
-      articulationTip:
-        'Élevez le milieu de la langue vers le ي tout en maintenant la ghunna nasale pendant 2 temps.',
+      ghunnaLabel: { fr: 'Ghunna de 2 temps', ar: 'غنّة بمقدار حركتين' },
+      explanation: {
+        fr: 'Entre deux mots, la lettre ي (Ya) déclenche un Idgham avec ghunna (groupe يَنْمُو) : le Noon fusionne dans le ي avec 2 temps de nasalisation.',
+        ar: 'إذا التقت النون الساكنة أو التنوين بالياء في كلمتين، يكون الحكم إدغاماً ناقصاً بغنّة بمقدار حركتين (من حروف « يَنْمُو »).',
+      },
+      articulationTip: {
+        fr: 'Élevez le milieu de la langue vers le ي tout en maintenant la ghunna nasale pendant 2 temps.',
+        ar: 'ارفع وسط اللسان نحو مخرج الياء مع جريان الغنّة من الخيشوم بمقدار حركتين.',
+      },
       example: {
         arabic: 'فَمَن يَعْمَلْ',
         transliteration: 'faman ya‘mal',
-        translation: 'quiconque fait',
-        surahRef: 'Az-Zalzalah 99:7',
+        translation: { fr: 'quiconque fait', ar: 'إدغام ناقص بغنّة في الياء' },
+        surahRef: { fr: 'Az-Zalzalah 99:7', ar: 'سورة الزلزلة (٩٩: ٧)' },
       },
       specialNote: {
         kind: 'exception',
-        title: 'Exception dans un même mot : Al-Izhar Mutlaq',
-        body: 'Si نْ et ي se suivent dans un seul et même mot (الدُّنْيَا, بُنْيَانٌ), il n’y a pas de fusion : on applique Al-Izhar Mutlaq (clair, sans ghunna).',
+        title: {
+          fr: 'Exception dans un même mot : Al-Izhar Mutlaq',
+          ar: 'استثناء الكلمة الواحدة : الإظهار المطلق',
+        },
+        body: {
+          fr: 'Si نْ et ي se suivent dans un seul et même mot (الدُّنْيَا, بُنْيَانٌ), il n’y a pas de fusion : on applique Al-Izhar Mutlaq (clair, sans ghunna).',
+          ar: 'إذا التقت النون الساكنة بالياء في كلمة واحدة (الدُّنْيَا، بُنْيَانٌ) يمتنع الإدغام وجوباً ويُطبّق الإظهار المطلق بغير غنّة.',
+        },
       },
     },
-    meem: meemIzharBase('ي (Ya)', {
+    meem: meemIzharBase('ي (Ya)', 'الياء (ي)', {
       arabic: 'لَمْ يَلِدْ',
       transliteration: 'lam yalid',
-      translation: 'Il n’a pas engendré',
-      surahRef: 'Al-Ikhlas 112:3',
+      translation: { fr: 'Il n’a pas engendré', ar: 'إظهار الميم عند الياء' },
+      surahRef: { fr: 'Al-Ikhlas 112:3', ar: 'سورة الإخلاص (١١٢: ٣)' },
     }),
   },
 ];
+
+const NOON_FORM: LocalizedText = { fr: 'Noon Sakinah (نْ)', ar: 'نون ساكنة (نْ)' };
+const TANWEEN_FORM: LocalizedText = { fr: 'Tanween (ــًـٍـٌ)', ar: 'تنوين (ــًـٍـٌ)' };
+const MEEM_FORM: LocalizedText = { fr: 'Meem Sakinah (مْ)', ar: 'ميم ساكنة (مْ)' };
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q1',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِنْ خَوْفٍ',
     transliteration: 'min khawfin',
-    translation: 'contre la peur',
-    surahRef: 'Sourate Quraysh (106:4)',
+    translation: { fr: 'contre la peur', ar: 'مِنْ خَوْفٍ' },
+    surahRef: { fr: 'Sourate Quraysh (106:4)', ar: 'سورة قريش (١٠٦: ٤)' },
     targetLetter: 'خ',
-    targetLetterName: 'Kha',
+    targetLetterName: { fr: 'Kha', ar: 'الخاء' },
     correctRuleId: 'noon_izhar',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Noon Sakinah (نْ) est suivi de la lettre خ (Kha), l’une des 6 lettres de la gorge (ء هـ ع ح غ خ). On applique donc Al-Izhar : prononciation claire et nette, sans ghunna prolongée.',
+    explanation: {
+      fr: 'Le Noon Sakinah (نْ) est suivi de la lettre خ (Kha), l’une des 6 lettres de la gorge (ء هـ ع ح غ خ). On applique donc Al-Izhar : prononciation claire et nette, sans ghunna prolongée.',
+      ar: 'جاء بعد النون الساكنة (نْ) حرف الخاء (خ)، وهو من حروف الحلق الستّة (ء هـ ع ح غ خ)؛ فالحكم هو الإظهار الحلقي، وتُنطق النون واضحةً بغير غنّة مطوّلة.',
+    },
   },
   {
     id: 'q2',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'سَمِيعٌ عَلِيمٌ',
     transliteration: 'samî‘un ‘alîmun',
-    translation: 'Audient et Omniscient',
-    surahRef: 'Sourate Al-Baqarah (2:127)',
+    translation: { fr: 'Audient et Omniscient', ar: 'سَمِيعٌ عَلِيمٌ' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:127)', ar: 'سورة البقرة (٢: ١٢٧)' },
     targetLetter: 'ع',
-    targetLetterName: '‘Ayn',
+    targetLetterName: { fr: '‘Ayn', ar: 'العين' },
     correctRuleId: 'noon_izhar',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Tanween (ـٌ) est suivi de la lettre ع (‘Ayn), lettre du milieu de la gorge. Il s’agit d’Al-Izhar (Al-Halqi), qui se lit clairement et sans ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Tanween (ـٌ) est suivi de la lettre ع (‘Ayn), lettre du milieu de la gorge. Il s’agit d’Al-Izhar (Al-Halqi), qui se lit clairement et sans ghunna de 2 temps.',
+      ar: 'جاء بعد التنوين (ـٌ) حرف العين (ع) وهو من وسط الحلق؛ فالحكم هو الإظهار الحلقي بغير غنّة مطوّلة.',
+    },
   },
   {
     id: 'q3',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِنْ هَادٍ',
     transliteration: 'min hâdin',
-    translation: 'aucun guide',
-    surahRef: 'Sourate Ar-Ra‘d (13:33)',
+    translation: { fr: 'aucun guide', ar: 'مِنْ هَادٍ' },
+    surahRef: { fr: 'Sourate Ar-Ra‘d (13:33)', ar: 'سورة الرعد (١٣: ٣٣)' },
     targetLetter: 'هـ',
-    targetLetterName: 'Ha',
+    targetLetterName: { fr: 'Ha', ar: 'الهاء' },
     correctRuleId: 'noon_izhar',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'La lettre هـ (Ha) provient du fond de la gorge : elle fait partie des 6 lettres d’Al-Izhar. Le نْ se prononce de manière franche, sans nasillement prolongé.',
+    explanation: {
+      fr: 'La lettre هـ (Ha) provient du fond de la gorge : elle fait partie des 6 lettres d’Al-Izhar. Le نْ se prononce de manière franche, sans nasillement prolongé.',
+      ar: 'حرف الهاء (هـ) يخرج من أقصى الحلق وهو من حروف الإظهار الحلقي الستّة؛ فتُنطق النون الساكنة بوضوح ودون تطويل للغنّة.',
+    },
   },
   {
     id: 'q4',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'كُفُوًا أَحَدٌ',
     transliteration: 'kufuwan ahadun',
-    translation: 'nul n’est égal à Lui',
-    surahRef: 'Sourate Al-Ikhlas (112:4)',
+    translation: { fr: 'nul n’est égal à Lui', ar: 'كُفُوًا أَحَدٌ' },
+    surahRef: { fr: 'Sourate Al-Ikhlas (112:4)', ar: 'سورة الإخلاص (١١٢: ٤)' },
     targetLetter: 'ء',
-    targetLetterName: 'Hamza (أ)',
+    targetLetterName: { fr: 'Hamza (أ)', ar: 'الهمزة' },
     correctRuleId: 'noon_izhar',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Tanween (ـًا) précède une Hamza (أ), première des 6 lettres de la gorge. On applique Al-Izhar sans ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Tanween (ـًا) précède une Hamza (أ), première des 6 lettres de la gorge. On applique Al-Izhar sans ghunna de 2 temps.',
+      ar: 'جاء بعد التنوين (ـًا) حرف الهمزة (أ) وهو أول حروف الحلق الستّة؛ فالحكم هو الإظهار الحلقي بغير غنّة مطوّلة.',
+    },
   },
   {
     id: 'q5',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'فَمَن يَعْمَلْ',
     transliteration: 'faman ya‘mal',
-    translation: 'quiconque fait [un bien]',
-    surahRef: 'Sourate Az-Zalzalah (99:7)',
+    translation: { fr: 'quiconque fait [un bien]', ar: 'فَمَن يَعْمَلْ' },
+    surahRef: { fr: 'Sourate Az-Zalzalah (99:7)', ar: 'سورة الزلزلة (٩٩: ٧)' },
     targetLetter: 'ي',
-    targetLetterName: 'Ya',
+    targetLetterName: { fr: 'Ya', ar: 'الياء' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'Le Noon Sakinah est suivi de ي (Ya) dans le mot suivant. La lettre ي appartient au groupe يَنْمُو (ي ن م و) : c’est un Al-Idgham avec ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Noon Sakinah est suivi de ي (Ya) dans le mot suivant. La lettre ي appartient au groupe يَنْمُو (ي ن م و) : c’est un Al-Idgham avec ghunna de 2 temps.',
+      ar: 'جاء بعد النون الساكنة حرف الياء (ي) في كلمة تالية، وهو من حروف « يَنْمُو »؛ فالحكم هو الإدغام بغنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q6',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن مَّسَدٍ',
     transliteration: 'mim-masadin',
-    translation: 'de fibres [de palmier]',
-    surahRef: 'Sourate Al-Masad (111:5)',
+    translation: { fr: 'de fibres [de palmier]', ar: 'مِن مَّسَدٍ' },
+    surahRef: { fr: 'Sourate Al-Masad (111:5)', ar: 'سورة المسد (١١١: ٥)' },
     targetLetter: 'م',
-    targetLetterName: 'Mim',
+    targetLetterName: { fr: 'Mim', ar: 'الميم' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'Le Noon Sakinah rencontre م (Mim), lettre de يَنْمُو. Le Noon fusionne complètement dans le Mim (مّ) avec une ghunna obligatoire de 2 temps (Idgham bi-ghunna).',
+    explanation: {
+      fr: 'Le Noon Sakinah rencontre م (Mim), lettre de يَنْمُو. Le Noon fusionne complètement dans le Mim (مّ) avec une ghunna obligatoire de 2 temps (Idgham bi-ghunna).',
+      ar: 'التقت النون الساكنة بحرف الميم (م) من حروف « يَنْمُو »، فتُدغم إدغاماً كاملاً بغنّة أكمل ما تكون بمقدار حركتين.',
+    },
   },
   {
     id: 'q7',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن وَالٍ',
     transliteration: 'miw-wâlin',
-    translation: 'aucun protecteur',
-    surahRef: 'Sourate Ar-Ra‘d (13:11)',
+    translation: { fr: 'aucun protecteur', ar: 'مِن وَالٍ' },
+    surahRef: { fr: 'Sourate Ar-Ra‘d (13:11)', ar: 'سورة الرعد (١٣: ١١)' },
     targetLetter: 'و',
-    targetLetterName: 'Waw',
+    targetLetterName: { fr: 'Waw', ar: 'الواو' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'Entre deux mots, le Noon Sakinah suivi de و (Waw) entraîne un Al-Idgham avec ghunna de 2 temps (groupe يَنْمُو).',
+    explanation: {
+      fr: 'Entre deux mots, le Noon Sakinah suivi de و (Waw) entraîne un Al-Idgham avec ghunna de 2 temps (groupe يَنْمُو).',
+      ar: 'جاء بعد النون الساكنة حرف الواو (و) في كلمة تالية، وهو من حروف « يَنْمُو »؛ فالحكم هو الإدغام الناقص بغنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q8',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'عَامِلَةٌ نَّاصِبَةٌ',
     transliteration: '‘âmilatun-nâsibatun',
-    translation: 'travaillant péniblement',
-    surahRef: 'Sourate Al-Ghashiyah (88:3)',
+    translation: { fr: 'travaillant péniblement', ar: 'عَامِلَةٌ نَّاصِبَةٌ' },
+    surahRef: { fr: 'Sourate Al-Ghashiyah (88:3)', ar: 'سورة الغاشية (٨٨: ٣)' },
     targetLetter: 'ن',
-    targetLetterName: 'Noon',
+    targetLetterName: { fr: 'Noon', ar: 'النون' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'Le Tanween (ـٌ) est suivi d’un ن (Noon), qui appartient à يَنْمُو. On applique Al-Idgham avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Tanween (ـٌ) est suivi d’un ن (Noon), qui appartient à يَنْمُو. On applique Al-Idgham avec une ghunna de 2 temps.',
+      ar: 'جاء بعد التنوين (ـٌ) حرف النون (ن) من حروف « يَنْمُو »؛ فالحكم هو الإدغام الكامل بغنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q9',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن رَّبِّكَ',
     transliteration: 'mir-rabbika',
-    translation: 'de la part de ton Seigneur',
-    surahRef: 'Sourate Al-Kahf (18:27)',
+    translation: { fr: 'de la part de ton Seigneur', ar: 'مِن رَّبِّكَ' },
+    surahRef: { fr: 'Sourate Al-Kahf (18:27)', ar: 'سورة الكهف (١٨: ٢٧)' },
     targetLetter: 'ر',
-    targetLetterName: 'Ra',
+    targetLetterName: { fr: 'Ra', ar: 'الراء' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: false,
-    explanation:
-      'La lettre ر (Ra) fait partie des lettres d’Al-Idgham (يَرْمَلُون), mais appartient au duo ل et ر : la fusion est complète et SANS ghunna (Idgham bila-ghunna).',
+    explanation: {
+      fr: 'La lettre ر (Ra) fait partie des lettres d’Al-Idgham (يَرْمَلُون), mais appartient au duo ل et ر : la fusion est complète et SANS ghunna (Idgham bila-ghunna).',
+      ar: 'الراء (ر) من حروف « يَرْمَلُون »، لكنها مع اللام تختص بالإدغام الكامل بغير غنّة؛ فتُدغم النون في الراء تماماً دون أي غنّة.',
+    },
   },
   {
     id: 'q10',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'هُدًى لِّلْمُتَّقِينَ',
     transliteration: 'hudal-lil-muttaqîn',
-    translation: 'un guide pour les pieux',
-    surahRef: 'Sourate Al-Baqarah (2:2)',
+    translation: { fr: 'un guide pour les pieux', ar: 'هُدًى لِّلْمُتَّقِينَ' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:2)', ar: 'سورة البقرة (٢: ٢)' },
     targetLetter: 'ل',
-    targetLetterName: 'Lam',
+    targetLetterName: { fr: 'Lam', ar: 'اللام' },
     correctRuleId: 'noon_idgham',
     correctFamily: 'idgham',
     hasGhunna: false,
-    explanation:
-      'Le Tanween (ـً) rencontre la lettre ل (Lam). Avec ل et ر, on applique Al-Idgham SANS ghunna : le son « n » disparaît entièrement dans le Lam.',
+    explanation: {
+      fr: 'Le Tanween (ـً) rencontre la lettre ل (Lam). Avec ل et ر, on applique Al-Idgham SANS ghunna : le son « n » disparaît entièrement dans le Lam.',
+      ar: 'التقى التنوين (ـً) بحرف اللام (ل)؛ فالحكم هو الإدغام الكامل بغير غنّة، حيث يدخل التنوين بالكامل في اللام المشدّدة.',
+    },
   },
   {
     id: 'q11',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'الدُّنْيَا',
     transliteration: 'ad-dunyâ',
-    translation: 'la vie d’ici-bas',
-    surahRef: 'Sourate Al-Baqarah (2:85)',
+    translation: { fr: 'la vie d’ici-bas', ar: 'الدُّنْيَا' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:85)', ar: 'سورة البقرة (٢: ٨٥)' },
     targetLetter: 'ي',
-    targetLetterName: 'Ya',
+    targetLetterName: { fr: 'Ya', ar: 'الياء' },
     correctRuleId: 'noon_izhar_mutlaq',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Piège classique ! Bien que ي soit une lettre d’Idgham, le Noon Sakinah et le ي se trouvent ici dans le MÊME mot. C’est l’exception Al-Izhar Mutlaq : prononciation claire et sans ghunna.',
-    specialNote: 'L’un des 4 seuls mots d’Al-Izhar Mutlaq du Coran (الدُّنْيَا, بُنْيَانٌ, قِنْوَانٌ, صِنْوَانٌ).',
+    explanation: {
+      fr: 'Piège classique ! Bien que ي soit une lettre d’Idgham, le Noon Sakinah et le ي se trouvent ici dans le MÊME mot. C’est l’exception Al-Izhar Mutlaq : prononciation claire et sans ghunna.',
+      ar: 'انتبه لهذا الاستثناء المهم ! رغم أن الياء من حروف الإدغام، فإن النون الساكنة والياء اجتمعتا في كلمة واحدة، فيمتنع الإدغام ويُطبّق الإظهار المطلق بغير غنّة.',
+    },
+    specialNote: {
+      fr: 'L’un des 4 seuls mots d’Al-Izhar Mutlaq du Coran (الدُّنْيَا, بُنْيَانٌ, قِنْوَانٌ, صِنْوَانٌ).',
+      ar: 'إحدى الكلمات الأربع الوحيدة للإظهار المطلق في القرآن الكريم (الدُّنْيَا، بُنْيَانٌ، قِنْوَانٌ، صِنْوَانٌ).',
+    },
   },
   {
     id: 'q12',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'صِنْوَانٌ',
     transliteration: 'sinwânun',
-    translation: 'des palmiers sur un même tronc',
-    surahRef: 'Sourate Ar-Ra‘d (13:4)',
+    translation: { fr: 'des palmiers sur un même tronc', ar: 'صِنْوَانٌ' },
+    surahRef: { fr: 'Sourate Ar-Ra‘d (13:4)', ar: 'سورة الرعد (١٣: ٤)' },
     targetLetter: 'و',
-    targetLetterName: 'Waw',
+    targetLetterName: { fr: 'Waw', ar: 'الواو' },
     correctRuleId: 'noon_izhar_mutlaq',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Noon Sakinah et le و (Waw) appartiennent au même mot : on ne fusionne jamais dans un seul mot afin de préserver le sens. On applique Al-Izhar Mutlaq, sans ghunna.',
-    specialNote: 'Exception Al-Izhar Mutlaq : toujours clair et sans ghunna prolongée.',
+    explanation: {
+      fr: 'Le Noon Sakinah et le و (Waw) appartiennent au même mot : on ne fusionne jamais dans un seul mot afin de préserver le sens. On applique Al-Izhar Mutlaq, sans ghunna.',
+      ar: 'اجتمعت النون الساكنة والواو (و) في كلمة واحدة، فيجب إظهار النون إظهاراً مطلقاً بغير غنّة محافظةً على بنية الكلمة ومعناها.',
+    },
+    specialNote: {
+      fr: 'Exception Al-Izhar Mutlaq : toujours clair et sans ghunna prolongée.',
+      ar: 'استثناء الإظهار المطلق : يُقرأ دائماً بوضوح وبغير غنّة مطوّلة.',
+    },
   },
   {
     id: 'q13',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'أَنزَلْنَاهُ',
     transliteration: 'anzalnâhu',
-    translation: 'Nous l’avons fait descendre',
-    surahRef: 'Sourate Al-Qadr (97:1)',
+    translation: { fr: 'Nous l’avons fait descendre', ar: 'أَنزَلْنَاهُ' },
+    surahRef: { fr: 'Sourate Al-Qadr (97:1)', ar: 'سورة القدر (٩٧: ١)' },
     targetLetter: 'ز',
-    targetLetterName: 'Zay',
+    targetLetterName: { fr: 'Zay', ar: 'الزاي' },
     correctRuleId: 'noon_ikhfa',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'Le Noon Sakinah est suivi de ز (Zay), l’une des 15 lettres d’Al-Ikhfa. On dissimule le Noon avec une ghunna fine de 2 temps.',
+    explanation: {
+      fr: 'Le Noon Sakinah est suivi de ز (Zay), l’une des 15 lettres d’Al-Ikhfa. On dissimule le Noon avec une ghunna fine de 2 temps.',
+      ar: 'جاء بعد النون الساكنة حرف الزاي (ز)، وهو من حروف الإخفاء الحقيقي الخمسة عشر؛ فتُخفى النون مع غنّة مرقّقة بمقدار حركتين.',
+    },
   },
   {
     id: 'q14',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن شَرِّ',
     transliteration: 'min sharri',
-    translation: 'contre le mal',
-    surahRef: 'Sourate Al-Falaq (113:2)',
+    translation: { fr: 'contre le mal', ar: 'مِن شَرِّ' },
+    surahRef: { fr: 'Sourate Al-Falaq (113:2)', ar: 'سورة الفلق (١١٣: ٢)' },
     targetLetter: 'ش',
-    targetLetterName: 'Shin',
+    targetLetterName: { fr: 'Shin', ar: 'الشين' },
     correctRuleId: 'noon_ikhfa',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'La lettre ش (Shin) appartient aux 15 lettres d’Al-Ikhfa. Le Noon est voilé avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'La lettre ش (Shin) appartient aux 15 lettres d’Al-Ikhfa. Le Noon est voilé avec une ghunna de 2 temps.',
+      ar: 'حرف الشين (ش) من حروف الإخفاء الحقيقي الخمسة عشر؛ فتُخفى النون الساكنة مع غنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q15',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'عَلِيمٌ قَدِيرٌ',
     transliteration: '‘alîmun qadîrun',
-    translation: 'Omniscient et Omnipotent',
-    surahRef: 'Sourate An-Nahl (16:70)',
+    translation: { fr: 'Omniscient et Omnipotent', ar: 'عَلِيمٌ قَدِيرٌ' },
+    surahRef: { fr: 'Sourate An-Nahl (16:70)', ar: 'سورة النحل (١٦: ٧٠)' },
     targetLetter: 'ق',
-    targetLetterName: 'Qaf',
+    targetLetterName: { fr: 'Qaf', ar: 'القاف' },
     correctRuleId: 'noon_ikhfa',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'Le Tanween (ـٌ) précède la lettre ق (Qaf), qui fait partie des 15 lettres d’Al-Ikhfa. On applique une ghunna de 2 temps (ici emphatique car ق est une lettre de Tafkhim).',
+    explanation: {
+      fr: 'Le Tanween (ـٌ) précède la lettre ق (Qaf), qui fait partie des 15 lettres d’Al-Ikhfa. On applique une ghunna de 2 temps (ici emphatique car ق est une lettre de Tafkhim).',
+      ar: 'جاء بعد التنوين (ـٌ) حرف القاف (ق) وهو من حروف الإخفاء الحقيقي؛ فتُطبّق غنّة مفخّمة بمقدار حركتين لأن القاف حرف استعلاء.',
+    },
   },
   {
     id: 'q16',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن تَحْتِهَا',
     transliteration: 'min tahtihâ',
-    translation: 'sous lesquels [coulent les ruisseaux]',
-    surahRef: 'Sourate Al-Baqarah (2:25)',
+    translation: { fr: 'sous lesquels [coulent les ruisseaux]', ar: 'مِن تَحْتِهَا' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:25)', ar: 'سورة البقرة (٢: ٢٥)' },
     targetLetter: 'ت',
-    targetLetterName: 'Ta',
+    targetLetterName: { fr: 'Ta', ar: 'التاء' },
     correctRuleId: 'noon_ikhfa',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'Devant ت (Ta), lettre d’Al-Ikhfa, le Noon Sakinah est dissimulé avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Devant ت (Ta), lettre d’Al-Ikhfa, le Noon Sakinah est dissimulé avec une ghunna de 2 temps.',
+      ar: 'جاء بعد النون الساكنة حرف التاء (ت) من حروف الإخفاء الحقيقي؛ فتُخفى النون مع غنّة مرقّقة بمقدار حركتين.',
+    },
   },
   {
     id: 'q17',
     context: 'noon',
-    sourceForm: 'Noon Sakinah (نْ)',
+    sourceForm: NOON_FORM,
     arabic: 'مِن بَعْدِ',
     transliteration: 'mim-ba‘di',
-    translation: 'après',
-    surahRef: 'Sourate Al-Baqarah (2:27)',
+    translation: { fr: 'après', ar: 'مِن بَعْدِ' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:27)', ar: 'سورة البقرة (٢: ٢٧)' },
     targetLetter: 'ب',
-    targetLetterName: 'Ba',
+    targetLetterName: { fr: 'Ba', ar: 'الباء' },
     correctRuleId: 'noon_iqlab',
     correctFamily: 'iqlab',
     hasGhunna: true,
-    explanation:
-      'Le Noon Sakinah est suivi de ب (Ba), unique lettre d’Al-Iqlab. Le Noon se transforme en un Mim léger caché avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Noon Sakinah est suivi de ب (Ba), unique lettre d’Al-Iqlab. Le Noon se transforme en un Mim léger caché avec une ghunna de 2 temps.',
+      ar: 'جاء بعد النون الساكنة حرف الباء (ب)، وهو الحرف الوحيد للإقلاب؛ فتُقلب النون ميماً مخفاةً مع غنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q18',
     context: 'noon',
-    sourceForm: 'Tanween (ــًـٍـٌ)',
+    sourceForm: TANWEEN_FORM,
     arabic: 'سَمِيعٌ بَصِيرٌ',
     transliteration: 'samî‘um-basîrun',
-    translation: 'Audient et Clairvoyant',
-    surahRef: 'Sourate Al-Hajj (22:75)',
+    translation: { fr: 'Audient et Clairvoyant', ar: 'سَمِيعٌ بَصِيرٌ' },
+    surahRef: { fr: 'Sourate Al-Hajj (22:75)', ar: 'سورة الحج (٢٢: ٧٥)' },
     targetLetter: 'ب',
-    targetLetterName: 'Ba',
+    targetLetterName: { fr: 'Ba', ar: 'الباء' },
     correctRuleId: 'noon_iqlab',
     correctFamily: 'iqlab',
     hasGhunna: true,
-    explanation:
-      'Le Tanween (ـٌ) est suivi de la lettre ب (Ba). C’est Al-Iqlab : transformation en Mim léger avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Tanween (ـٌ) est suivi de la lettre ب (Ba). C’est Al-Iqlab : transformation en Mim léger avec une ghunna de 2 temps.',
+      ar: 'جاء بعد التنوين (ـٌ) حرف الباء (ب)؛ فالحكم هو الإقلاب : قلب التنوين ميماً مخفاةً مع غنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q19',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'تَرْمِيهِم بِحِجَارَةٍ',
     transliteration: 'tarmîhim-bihijâratin',
-    translation: 'leur lançant des pierres',
-    surahRef: 'Sourate Al-Fil (105:4)',
+    translation: { fr: 'leur lançant des pierres', ar: 'تَرْمِيهِم بِحِجَارَةٍ' },
+    surahRef: { fr: 'Sourate Al-Fil (105:4)', ar: 'سورة الفيل (١٠٥: ٤)' },
     targetLetter: 'ب',
-    targetLetterName: 'Ba',
+    targetLetterName: { fr: 'Ba', ar: 'الباء' },
     correctRuleId: 'meem_ikhfa_shafawi',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'Le Meem Sakinah (مْ) est suivi de ب (Ba). C’est la seule lettre qui déclenche Al-Ikhfa Ash-Shafawi : dissimulation labiale avec une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Le Meem Sakinah (مْ) est suivi de ب (Ba). C’est la seule lettre qui déclenche Al-Ikhfa Ash-Shafawi : dissimulation labiale avec une ghunna de 2 temps.',
+      ar: 'جاء بعد الميم الساكنة (مْ) حرف الباء (ب)، وهو الحرف الوحيد لحكم الإخفاء الشفوي؛ فتُخفى الميم مع غنّة بمقدار حركتين.',
+    },
   },
   {
     id: 'q20',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'وَمَا هُم بِمُؤْمِنِينَ',
     transliteration: 'wa mâ hum-bimu’minîn',
-    translation: 'mais ils ne sont pas croyants',
-    surahRef: 'Sourate Al-Baqarah (2:8)',
+    translation: { fr: 'mais ils ne sont pas croyants', ar: 'وَمَا هُم بِمُؤْمِنِينَ' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:8)', ar: 'سورة البقرة (٢: ٨)' },
     targetLetter: 'ب',
-    targetLetterName: 'Ba',
+    targetLetterName: { fr: 'Ba', ar: 'الباء' },
     correctRuleId: 'meem_ikhfa_shafawi',
     correctFamily: 'ikhfa',
     hasGhunna: true,
-    explanation:
-      'Ici, مْ rencontre ب (Ba) : on applique Al-Ikhfa Ash-Shafawi (dissimulation labiale avec une ghunna de 2 temps).',
+    explanation: {
+      fr: 'Ici, مْ rencontre ب (Ba) : on applique Al-Ikhfa Ash-Shafawi (dissimulation labiale avec une ghunna de 2 temps).',
+      ar: 'التقت الميم الساكنة بحرف الباء (ب)؛ فالحكم هو الإخفاء الشفوي مع غنّة كاملة بمقدار حركتين.',
+    },
   },
   {
     id: 'q21',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'لَكُم مَّا',
     transliteration: 'lakum-mâ',
-    translation: 'pour vous ce qui [est sur terre]',
-    surahRef: 'Sourate Al-Baqarah (2:29)',
+    translation: { fr: 'pour vous ce qui [est sur terre]', ar: 'لَكُم مَّا' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:29)', ar: 'سورة البقرة (٢: ٢٩)' },
     targetLetter: 'م',
-    targetLetterName: 'Mim',
+    targetLetterName: { fr: 'Mim', ar: 'الميم' },
     correctRuleId: 'meem_idgham_shafawi',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'Un Meem Sakinah suivi d’un autre م (Mim) fusionne pour former un مّ avec shaddah : c’est Al-Idgham Ash-Shafawi, accompagné d’une ghunna de 2 temps.',
+    explanation: {
+      fr: 'Un Meem Sakinah suivi d’un autre م (Mim) fusionne pour former un مّ avec shaddah : c’est Al-Idgham Ash-Shafawi, accompagné d’une ghunna de 2 temps.',
+      ar: 'التقت الميم الساكنة بميم متحرّكة تليها، فتُدغم الأولى في الثانية إدغاماً شفوياً (مثلين صغير) لتصيرا ميماً مشدّدة بغنّة حركتين.',
+    },
   },
   {
     id: 'q22',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'لَهُم مَّغْفِرَةٌ',
     transliteration: 'lahum-maghfiratun',
-    translation: 'ils auront un pardon',
-    surahRef: 'Sourate Al-Ma’idah (5:9)',
+    translation: { fr: 'ils auront un pardon', ar: 'لَهُم مَّغْفِرَةٌ' },
+    surahRef: { fr: 'Sourate Al-Ma’idah (5:9)', ar: 'سورة المائدة (٥: ٩)' },
     targetLetter: 'م',
-    targetLetterName: 'Mim',
+    targetLetterName: { fr: 'Mim', ar: 'الميم' },
     correctRuleId: 'meem_idgham_shafawi',
     correctFamily: 'idgham',
     hasGhunna: true,
-    explanation:
-      'La rencontre مْ + م produit Al-Idgham Ash-Shafawi (fusion labiale) avec une ghunna de 2 temps sur le Mim doublé.',
+    explanation: {
+      fr: 'La rencontre مْ + م produit Al-Idgham Ash-Shafawi (fusion labiale) avec une ghunna de 2 temps sur le Mim doublé.',
+      ar: 'التقاء مْ + م يوجب الإدغام الشفوي مع غنّة أكمل ما تكون بمقدار حركتين على الميم المشدّدة.',
+    },
   },
   {
     id: 'q23',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'عَلَيْهِمْ وَلَا',
     transliteration: '‘alayhim wa lâ',
-    translation: 'sur eux, ni',
-    surahRef: 'Sourate Al-Fatihah (1:7)',
+    translation: { fr: 'sur eux, ni', ar: 'عَلَيْهِمْ وَلَا' },
+    surahRef: { fr: 'Sourate Al-Fatihah (1:7)', ar: 'سورة الفاتحة (١: ٧)' },
     targetLetter: 'و',
-    targetLetterName: 'Waw',
+    targetLetterName: { fr: 'Waw', ar: 'الواو' },
     correctRuleId: 'meem_izhar_shafawi',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Meem Sakinah est suivi de و (Waw), qui appartient aux 26 lettres d’Al-Izhar Ash-Shafawi : prononciation claire et sans ghunna prolongée.',
-    specialNote: 'Vigilance devant و : fermez nettement les lèvres sur le مْ pour éviter toute dissimulation.',
+    explanation: {
+      fr: 'Le Meem Sakinah est suivi de و (Waw), qui appartient aux 26 lettres d’Al-Izhar Ash-Shafawi : prononciation claire et sans ghunna prolongée.',
+      ar: 'جاء بعد الميم الساكنة حرف الواو (و)، وهو من حروف الإظهار الشفوي الستّة والعشرين؛ فتُنطق الميم واضحةً بغير غنّة مطوّلة.',
+    },
+    specialNote: {
+      fr: 'Vigilance devant و : fermez nettement les lèvres sur le مْ pour éviter toute dissimulation.',
+      ar: 'تحذير عند الواو : أحكم إطباق الشفتين على الميم الساكنة كي لا تختفي أو تضعف.',
+    },
   },
   {
     id: 'q24',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'هُمْ فِيهَا',
     transliteration: 'hum fîhâ',
-    translation: 'ils y demeureront',
-    surahRef: 'Sourate Al-Baqarah (2:39)',
+    translation: { fr: 'ils y demeureront', ar: 'هُمْ فِيهَا' },
+    surahRef: { fr: 'Sourate Al-Baqarah (2:39)', ar: 'سورة البقرة (٢: ٣٩)' },
     targetLetter: 'ف',
-    targetLetterName: 'Fa',
+    targetLetterName: { fr: 'Fa', ar: 'الفاء' },
     correctRuleId: 'meem_izhar_shafawi',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'La lettre ف (Fa) fait partie des 26 lettres d’Al-Izhar Ash-Shafawi. Le مْ se lit clairement et sans ghunna de 2 temps.',
-    specialNote: 'Vigilance devant ف : les lèvres doivent bien se fermer sur le مْ afin de ne pas glisser vers un Ikhfa.',
+    explanation: {
+      fr: 'La lettre ف (Fa) fait partie des 26 lettres d’Al-Izhar Ash-Shafawi. Le مْ se lit clairement et sans ghunna de 2 temps.',
+      ar: 'حرف الفاء (ف) من حروف الإظهار الشفوي الستّة والعشرين؛ فتُظهر الميم الساكنة تماماً بغير غنّة مطوّلة.',
+    },
+    specialNote: {
+      fr: 'Vigilance devant ف : les lèvres doivent bien se fermer sur le مْ afin de ne pas glisser vers un Ikhfa.',
+      ar: 'تحذير عند الفاء : لقرب مخرجها من الميم، يجب إطباق الشفتين بوضوح على الميم كي لا تُخفى.',
+    },
   },
   {
     id: 'q25',
     context: 'meem',
-    sourceForm: 'Meem Sakinah (مْ)',
+    sourceForm: MEEM_FORM,
     arabic: 'لَكُمْ دِينُكُمْ',
     transliteration: 'lakum dînukum',
-    translation: 'à vous votre religion',
-    surahRef: 'Sourate Al-Kafirun (109:6)',
+    translation: { fr: 'à vous votre religion', ar: 'لَكُمْ دِينُكُمْ' },
+    surahRef: { fr: 'Sourate Al-Kafirun (109:6)', ar: 'سورة الكافرون (١٠٩: ٦)' },
     targetLetter: 'د',
-    targetLetterName: 'Dal',
+    targetLetterName: { fr: 'Dal', ar: 'الدال' },
     correctRuleId: 'meem_izhar_shafawi',
     correctFamily: 'izhar',
     hasGhunna: false,
-    explanation:
-      'Le Meem Sakinah est suivi de د (Dal), qui n’est ni م ni ب. C’est donc Al-Izhar Ash-Shafawi : prononciation claire et sans ghunna prolongée.',
+    explanation: {
+      fr: 'Le Meem Sakinah est suivi de د (Dal), qui n’est ni م ni ب. C’est donc Al-Izhar Ash-Shafawi : prononciation claire et sans ghunna prolongée.',
+      ar: 'جاء بعد الميم الساكنة حرف الدال (د)، وليس ميماً ولا باءً؛ فالحكم هو الإظهار الشفوي بغير غنّة مطوّلة.',
+    },
   },
 ];

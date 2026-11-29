@@ -1,10 +1,17 @@
 import { useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
+import { UI_STRINGS } from '../data/i18n';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { Language } from '../types/tajwid';
 
-export function PWAInstallButton() {
+interface PWAInstallButtonProps {
+  lang: Language;
+}
+
+export function PWAInstallButton({ lang }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const t = UI_STRINGS[lang].pwa;
 
   if (isInstalled) {
     return null;
@@ -15,10 +22,13 @@ export function PWAInstallButton() {
       <button
         type="button"
         onClick={install}
-        className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+        className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-[#F8FAFC] bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-200"
       >
-        <Download className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
-        <span>Installer l’application</span>
+        <Download
+          className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300"
+          aria-hidden="true"
+        />
+        <span>{t.installApp}</span>
       </button>
     );
   }
@@ -29,10 +39,13 @@ export function PWAInstallButton() {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-[#F8FAFC] bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-200"
         >
-          <Share className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
-          <span>Installer sur iOS</span>
+          <Share
+            className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300"
+            aria-hidden="true"
+          />
+          <span>{t.installIOS}</span>
         </button>
 
         {showIOSGuide && (
@@ -40,43 +53,54 @@ export function PWAInstallButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
           >
-            <div className="w-full max-w-sm rounded-xl bg-white border border-slate-200 p-6 shadow-xl space-y-4">
+            <div className="w-full max-w-sm rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 p-6 shadow-xl space-y-4">
               <div className="flex items-start justify-between gap-4">
                 <h3
                   id="ios-install-title"
-                  className="font-display text-lg font-semibold text-slate-950"
+                  className="font-display text-lg font-semibold text-slate-950 dark:text-[#F8FAFC]"
                 >
-                  Installer sur iPhone / iPad
+                  {t.iosModalTitle}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  aria-label="Fermer"
-                  className="p-1 text-slate-500 hover:text-slate-900 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  aria-label={t.closeBtn}
+                  className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-slate-200"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <ol className="space-y-2 text-sm text-slate-700 list-decimal list-inside leading-relaxed">
+              <ol className="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside leading-relaxed">
                 <li>
-                  Touchez le bouton <strong>Partager</strong> dans la barre de Safari.
+                  {t.iosStep1Prefix}
+                  <strong className="text-slate-950 dark:text-white">
+                    {t.iosStep1Strong}
+                  </strong>
+                  {t.iosStep1Suffix}
                 </li>
                 <li>
-                  Faites défiler et sélectionnez{' '}
-                  <strong>Sur l’écran d’accueil</strong>.
+                  {t.iosStep2Prefix}
+                  <strong className="text-slate-950 dark:text-white">
+                    {t.iosStep2Strong}
+                  </strong>
+                  .
                 </li>
                 <li>
-                  Touchez <strong>Ajouter</strong> pour utiliser Tajwid Clair hors ligne.
+                  {t.iosStep3Prefix}
+                  <strong className="text-slate-950 dark:text-white">
+                    {t.iosStep3Strong}
+                  </strong>
+                  {t.iosStep3Suffix}
                 </li>
               </ol>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full py-2.5 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors"
+                className="w-full py-2.5 text-sm font-medium text-white dark:text-slate-950 bg-slate-900 dark:bg-emerald-400 rounded-lg hover:bg-slate-800 dark:hover:bg-emerald-300 transition-colors"
               >
-                Compris
+                {t.understoodBtn}
               </button>
             </div>
           </div>

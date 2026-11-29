@@ -6,22 +6,37 @@ import { MemoSheet } from './components/MemoSheet';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { QuizMode, QuizTrainer } from './components/QuizTrainer';
-import { ActiveTab, ContextType, QuizQuestion } from './types/tajwid';
+import { UI_STRINGS } from './data/i18n';
+import {
+  ActiveTab,
+  ContextType,
+  Language,
+  ModuleId,
+  QuizQuestion,
+  ThemeMode,
+} from './types/tajwid';
 import {
   DEFAULT_PROGRESS,
+  loadStoredLanguage,
   loadStoredProgress,
+  loadStoredTheme,
   saveActiveQuizSession,
+  saveStoredLanguage,
   saveStoredProgress,
+  saveStoredTheme,
   StoredProgress,
   syncAndLoadQuestionBank,
 } from './utils/offlineStorage';
 
 export default function App() {
+  const [lang, setLang] = useState<Language>(() => loadStoredLanguage());
+  const [theme, setTheme] = useState<ThemeMode>(() => loadStoredTheme());
   const [activeTab, setActiveTab] = useState<ActiveTab>('memo');
+  const [activeModule, setActiveModule] =
+    useState<ModuleId>('noon-meem-sakinah');
   const [explorerContext, setExplorerContext] = useState<ContextType>('noon');
   const [explorerLetter, setExplorerLetter] = useState<string>('ب');
 
-  // Question bank & progression loaded and synced with localStorage for 100% offline usage
   const [questionBank] = useState<QuizQuestion[]>(() =>
     syncAndLoadQuestionBank()
   );
@@ -33,9 +48,39 @@ export default function App() {
   const [forceFreshQuizMode, setForceFreshQuizMode] = useState(false);
   const [quizSessionNonce, setQuizSessionNonce] = useState(0);
 
+  // Sync HTML dir/lang & document title + persist language offline
+  useEffect(() => {
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title =
+      lang === 'ar'
+        ? 'تجويد واضح — تعلّم ومراجعة أحكام التجويد'
+        : 'Tajwid Clair — Apprentissage et révision du Tajwid';
+    saveStoredLanguage(lang);
+  }, [lang]);
+
+  // Sync HTML .dark class & theme-color meta + persist theme offline
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle('dark', theme === 'dark');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute(
+        'content',
+        theme === 'dark' ? '#0F172A' : '#FFFFFF'
+      );
+    }
+    saveStoredTheme(theme);
+  }, [theme]);
+
   useEffect(() => {
     saveStoredProgress(progress);
   }, [progress]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const handleInspectLetter = useCallback(
     (context: ContextType, letterChar: string) => {
@@ -107,18 +152,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const handleOpenModule = useCallback(
+    (moduleId: ModuleId, tab: ActiveTab = 'memo') => {
+      setActiveModule(moduleId);
+      handleSelectTab(tab);
+    },
+    [handleSelectTab]
+  );
+
+  const footerStrings = UI_STRINGS[lang].footer;
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#0F172A] text-slate-900 dark:text-[#F8FAFC] transition-colors duration-200">
       <Header
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         missedCount={progress.missedIds.length}
         onStartErrorReview={handleStartErrorReview}
+        lang={lang}
+        onChangeLang={setLang}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {activeTab === 'memo' && (
           <MemoSheet
+            lang={lang}
+            activeModule={activeModule}
+            onSelectModule={setActiveModule}
             onInspectLetter={handleInspectLetter}
             onStartQuiz={() => handleSelectTab('quiz')}
           />
@@ -127,6 +189,7 @@ export default function App() {
         {activeTab === 'quiz' && (
           <QuizTrainer
             key={quizSessionNonce}
+            lang={lang}
             questionBank={questionBank}
             progress={progress}
             onRecordResult={handleRecordQuizResult}
@@ -140,6 +203,7 @@ export default function App() {
 
         {activeTab === 'explorer' && (
           <LetterExplorer
+            lang={lang}
             context={explorerContext}
             selectedChar={explorerLetter}
             onChangeContext={setExplorerContext}
@@ -148,25 +212,27 @@ export default function App() {
         )}
 
         {activeTab === 'chapters' && (
-          <ChaptersView onOpenModuleTab={handleSelectTab} />
+          <ChaptersView
+            lang={lang}
+            activeModule={activeModule}
+            onOpenModule={handleOpenModule}
+          />
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1E293B] mt-12 transition-colors duration-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#94A3B8]">
           <div className="space-y-1">
-            <p className="font-medium text-slate-700">
-              Tajwid Clair · Module 01 : Noon Sakinah, Tanween &amp; Meem Sakinah
+            <p className="font-medium text-slate-700 dark:text-[#F8FAFC]">
+              {footerStrings.line1}
             </p>
-            <p>
-              Lecture Hafs ‘an ‘Asim · Disponible 100 % hors ligne (polices arabes et progression en cache local)
-            </p>
+            <p>{footerStrings.line2}</p>
           </div>
-          <PWAInstallButton />
+          <PWAInstallButton lang={lang} />
         </div>
       </footer>
 
-      <OfflineIndicator />
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }

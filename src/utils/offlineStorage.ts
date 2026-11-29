@@ -1,10 +1,12 @@
 import { QUIZ_QUESTIONS } from '../data/noonMeemData';
-import { QuizQuestion } from '../types/tajwid';
+import { Language, QuizQuestion, ThemeMode } from '../types/tajwid';
 
-const QUESTION_BANK_KEY = 'tajwid_clair_question_bank_v1';
+const QUESTION_BANK_KEY = 'tajwid_clair_question_bank_v2';
 const PROGRESS_KEY = 'tajwid_clair_progress_v1';
 const ACTIVE_SESSION_KEY = 'tajwid_clair_active_session_v1';
 const LEGACY_MISSED_KEY = 'tajwid_clair_missed_q_v1';
+const LANGUAGE_KEY = 'tajwid_clair_lang_v1';
+const THEME_KEY = 'tajwid_clair_theme_v1';
 
 export interface StoredProgress {
   totalAnswered: number;
@@ -35,9 +37,44 @@ export const DEFAULT_PROGRESS: StoredProgress = {
   lastUpdated: null,
 };
 
+export function loadStoredLanguage(): Language {
+  try {
+    const raw = window.localStorage.getItem(LANGUAGE_KEY);
+    if (raw === 'ar' || raw === 'fr') return raw;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'fr';
+}
+
+export function saveStoredLanguage(lang: Language): void {
+  try {
+    window.localStorage.setItem(LANGUAGE_KEY, lang);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadStoredTheme(): ThemeMode {
+  try {
+    const raw = window.localStorage.getItem(THEME_KEY);
+    if (raw === 'dark' || raw === 'light') return raw;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'light';
+}
+
+export function saveStoredTheme(theme: ThemeMode): void {
+  try {
+    window.localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 /**
- * Ensures the full question bank is persisted in localStorage for 100% offline access
- * and returns the locally stored bank (falling back safely to bundled questions).
+ * Ensures the full bilingual question bank is persisted in localStorage for 100% offline access.
  */
 export function syncAndLoadQuestionBank(): QuizQuestion[] {
   try {
@@ -49,6 +86,7 @@ export function syncAndLoadQuestionBank(): QuizQuestion[] {
       };
       if (
         parsed &&
+        parsed.version === 2 &&
         Array.isArray(parsed.questions) &&
         parsed.questions.length === QUIZ_QUESTIONS.length
       ) {
@@ -58,7 +96,7 @@ export function syncAndLoadQuestionBank(): QuizQuestion[] {
     window.localStorage.setItem(
       QUESTION_BANK_KEY,
       JSON.stringify({
-        version: 1,
+        version: 2,
         savedAt: new Date().toISOString(),
         questions: QUIZ_QUESTIONS,
       })
@@ -94,7 +132,6 @@ export function loadStoredProgress(): StoredProgress {
       };
     }
 
-    // Migrate legacy missed IDs if present
     const legacyRaw = window.localStorage.getItem(LEGACY_MISSED_KEY);
     if (legacyRaw) {
       const legacyParsed = JSON.parse(legacyRaw);

@@ -4,6 +4,8 @@ import {registerSW} from 'virtual:pwa-register';
 // Local bundled fonts — precached by the Service Worker for 100% offline typography
 import '@fontsource/scheherazade-new/arabic-400.css';
 import '@fontsource/scheherazade-new/arabic-700.css';
+import '@fontsource/scheherazade-new/latin-400.css';
+import '@fontsource/scheherazade-new/latin-700.css';
 import '@fontsource/fraunces/latin-600.css';
 import '@fontsource/fraunces/latin-ext-600.css';
 import '@fontsource/fraunces/latin-700.css';
