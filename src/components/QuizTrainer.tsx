@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,18 +9,25 @@ import {
   Shuffle,
   XCircle,
 } from 'lucide-react';
-import { QUIZ_QUESTIONS } from '../data/noonMeemData';
 import { QUIZ_RULE_OPTIONS, RULE_THEMES } from '../data/tajwidModules';
 import { ContextType, QuizQuestion, QuizRuleId } from '../types/tajwid';
+import {
+  loadActiveQuizSession,
+  saveActiveQuizSession,
+  StoredProgress,
+} from '../utils/offlineStorage';
 
 export type QuizMode = 'all' | 'noon' | 'meem' | 'errors';
 
 interface QuizTrainerProps {
-  missedIds: string[];
+  questionBank: QuizQuestion[];
+  progress: StoredProgress;
   onRecordResult: (questionId: string, isFullyCorrect: boolean) => void;
   onClearMissed: () => void;
+  onResetProgress: () => void;
   onInspectLetter: (context: ContextType, letterChar: string) => void;
   initialMode?: QuizMode;
+  forceFreshMode?: boolean;
 }
 
 function shuffleQuestions(list: QuizQuestion[]): QuizQuestion[] {
@@ -33,58 +40,159 @@ function shuffleQuestions(list: QuizQuestion[]): QuizQuestion[] {
 }
 
 function buildDeckForMode(
+  questionBank: QuizQuestion[],
   targetMode: QuizMode,
   currentMissed: string[]
 ): QuizQuestion[] {
-  let filtered: QuizQuestion[] = QUIZ_QUESTIONS;
+  let filtered: QuizQuestion[] = questionBank;
   if (targetMode === 'noon') {
-    filtered = QUIZ_QUESTIONS.filter((q) => q.context === 'noon');
+    filtered = questionBank.filter((q) => q.context === 'noon');
   } else if (targetMode === 'meem') {
-    filtered = QUIZ_QUESTIONS.filter((q) => q.context === 'meem');
+    filtered = questionBank.filter((q) => q.context === 'meem');
   } else if (targetMode === 'errors') {
-    filtered = QUIZ_QUESTIONS.filter((q) => currentMissed.includes(q.id));
+    filtered = questionBank.filter((q) => currentMissed.includes(q.id));
   }
   return shuffleQuestions(filtered);
 }
 
+interface InitialQuizState {
+  mode: QuizMode;
+  deck: QuizQuestion[];
+  currentIndex: number;
+  sessionScore: number;
+  sessionAnswered: number;
+  sessionMissed: QuizQuestion[];
+}
+
+function computeInitialQuizState(
+  questionBank: QuizQuestion[],
+  missedIds: string[],
+  initialMode: QuizMode,
+  forceFreshMode: boolean
+): InitialQuizState {
+  if (!forceFreshMode) {
+    const saved = loadActiveQuizSession();
+    if (saved && saved.deckIds.length > 0 && saved.currentIndex < saved.deckIds.length) {
+      const byId = new Map(questionBank.map((q) => [q.id, q]));
+      const restoredDeck = saved.deckIds
+        .map((id) => byId.get(id))
+        .filter((q): q is QuizQuestion => Boolean(q));
+      if (restoredDeck.length > 0) {
+        const restoredMissed = saved.sessionMissedIds
+          .map((id) => byId.get(id))
+          .filter((q): q is QuizQuestion => Boolean(q));
+        return {
+          mode: saved.mode,
+          deck: restoredDeck,
+          currentIndex: Math.min(saved.currentIndex, restoredDeck.length - 1),
+          sessionScore: saved.sessionScore,
+          sessionAnswered: saved.sessionAnswered,
+          sessionMissed: restoredMissed,
+        };
+      }
+    }
+  }
+
+  return {
+    mode: initialMode,
+    deck: buildDeckForMode(questionBank, initialMode, missedIds),
+    currentIndex: 0,
+    sessionScore: 0,
+    sessionAnswered: 0,
+    sessionMissed: [],
+  };
+}
+
 export function QuizTrainer({
-  missedIds,
+  questionBank,
+  progress,
   onRecordResult,
   onClearMissed,
+  onResetProgress,
   onInspectLetter,
   initialMode = 'all',
+  forceFreshMode = false,
 }: QuizTrainerProps) {
-  const [mode, setMode] = useState<QuizMode>(initialMode);
-  const [deck, setDeck] = useState<QuizQuestion[]>(() =>
-    buildDeckForMode(initialMode, missedIds)
+  const { missedIds } = progress;
+
+  const initialState = useMemo(
+    () =>
+      computeInitialQuizState(
+        questionBank,
+        missedIds,
+        initialMode,
+        forceFreshMode
+      ),
+    // Run once per mount (component remounts when nonce increments)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
   );
-  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const [mode, setMode] = useState<QuizMode>(initialState.mode);
+  const [deck, setDeck] = useState<QuizQuestion[]>(initialState.deck);
+  const [currentIndex, setCurrentIndex] = useState(initialState.currentIndex);
   const [selectedRule, setSelectedRule] = useState<QuizRuleId | null>(null);
   const [selectedGhunna, setSelectedGhunna] = useState<boolean | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [showHelperText, setShowHelperText] = useState(true);
 
-  const [sessionScore, setSessionScore] = useState(0);
-  const [sessionAnswered, setSessionAnswered] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [sessionMissed, setSessionMissed] = useState<QuizQuestion[]>([]);
+  const [sessionScore, setSessionScore] = useState(initialState.sessionScore);
+  const [sessionAnswered, setSessionAnswered] = useState(
+    initialState.sessionAnswered
+  );
+  const [sessionMissed, setSessionMissed] = useState<QuizQuestion[]>(
+    initialState.sessionMissed
+  );
   const [sessionComplete, setSessionComplete] = useState(false);
 
+  // Persist active session progress locally for seamless offline resume
+  useEffect(() => {
+    if (sessionComplete || deck.length === 0) {
+      saveActiveQuizSession(null);
+      return;
+    }
+    saveActiveQuizSession({
+      mode,
+      deckIds: deck.map((q) => q.id),
+      currentIndex,
+      sessionScore,
+      sessionAnswered,
+      sessionMissedIds: sessionMissed.map((q) => q.id),
+    });
+  }, [
+    mode,
+    deck,
+    currentIndex,
+    sessionScore,
+    sessionAnswered,
+    sessionMissed,
+    sessionComplete,
+  ]);
+
   const startSession = (targetMode: QuizMode) => {
+    const nextDeck = buildDeckForMode(questionBank, targetMode, missedIds);
     setMode(targetMode);
-    setDeck(buildDeckForMode(targetMode, missedIds));
+    setDeck(nextDeck);
     setCurrentIndex(0);
     setSelectedRule(null);
     setSelectedGhunna(null);
     setSubmitted(false);
     setSessionScore(0);
     setSessionAnswered(0);
-    setStreak(0);
     setSessionMissed([]);
     setSessionComplete(false);
   };
 
   const currentQuestion = deck[currentIndex];
+
+  const noonCount = useMemo(
+    () => questionBank.filter((q) => q.context === 'noon').length,
+    [questionBank]
+  );
+  const meemCount = useMemo(
+    () => questionBank.filter((q) => q.context === 'meem').length,
+    [questionBank]
+  );
 
   const noonOptions = useMemo(
     () => QUIZ_RULE_OPTIONS.filter((o) => o.context === 'noon'),
@@ -108,9 +216,7 @@ export function QuizTrainer({
     setSessionAnswered((prev) => prev + 1);
     if (isFullyCorrect) {
       setSessionScore((prev) => prev + 1);
-      setStreak((prev) => prev + 1);
     } else {
-      setStreak(0);
       setSessionMissed((prev) =>
         prev.some((item) => item.id === currentQuestion.id)
           ? prev
@@ -149,10 +255,12 @@ export function QuizTrainer({
       {/* Header & Quiz Mode Bar */}
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200">
         <div className="max-w-2xl space-y-2">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
             <span>Module 01</span>
             <span aria-hidden="true">·</span>
-            <span>Banque de 25 extraits coraniques vocalisés</span>
+            <span>Banque locale de {questionBank.length} extraits coraniques</span>
+            <span aria-hidden="true">·</span>
+            <span>Progression sauvegardée hors ligne</span>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-950 text-balance">
             Entraînement &amp; Quiz
@@ -171,9 +279,9 @@ export function QuizTrainer({
           >
             {(
               [
-                { id: 'all', label: `Toutes (${QUIZ_QUESTIONS.length})` },
-                { id: 'noon', label: 'Noon & Tanween (18)' },
-                { id: 'meem', label: 'Meem Sakinah (7)' },
+                { id: 'all', label: `Toutes (${questionBank.length})` },
+                { id: 'noon', label: `Noon & Tanween (${noonCount})` },
+                { id: 'meem', label: `Meem Sakinah (${meemCount})` },
                 { id: 'errors', label: `Erreurs (${missedIds.length})` },
               ] as const
             ).map((item) => {
@@ -197,7 +305,7 @@ export function QuizTrainer({
         </div>
       </section>
 
-      {/* Clean Unboxed Score & Progress Strip (Tabular Numerals) */}
+      {/* Clean Unboxed Score & Saved Progress Strip (Tabular Numerals) */}
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 tabular-nums">
           <span>
@@ -212,7 +320,7 @@ export function QuizTrainer({
             ·
           </span>
           <span>
-            Score{' '}
+            Session{' '}
             <strong className="font-semibold text-slate-950">
               {sessionScore} / {sessionAnswered}
             </strong>
@@ -221,8 +329,25 @@ export function QuizTrainer({
             ·
           </span>
           <span>
+            Total sauvegardé{' '}
+            <strong className="font-semibold text-slate-950">
+              {progress.totalCorrect} / {progress.totalAnswered}
+            </strong>
+          </span>
+          <span aria-hidden="true" className="text-slate-300">
+            ·
+          </span>
+          <span>
             Série{' '}
-            <strong className="font-semibold text-slate-950">{streak}</strong>
+            <strong className="font-semibold text-slate-950">
+              {progress.currentStreak}
+            </strong>
+            {progress.bestStreak > 0 && (
+              <span className="text-slate-400">
+                {' '}
+                (record {progress.bestStreak})
+              </span>
+            )}
           </span>
           <span aria-hidden="true" className="text-slate-300">
             ·
@@ -235,7 +360,7 @@ export function QuizTrainer({
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setShowHelperText((v) => !v)}
@@ -262,6 +387,19 @@ export function QuizTrainer({
             <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Mélanger</span>
           </button>
+
+          {progress.totalAnswered > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                onResetProgress();
+                startSession('all');
+              }}
+              className="text-xs font-medium text-slate-500 hover:text-slate-950 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Réinitialiser
+            </button>
+          )}
         </div>
       </div>
 
